@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Icono de la pestania: cuadrado negro como el header, "S" blanca y la linea naranja de la accion principal -->
-  <rect width="64" height="64" rx="12" fill="#1A1A1A"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="40" fill="#FFFFFF">S</text>
-  <rect x="14" y="52" width="36" height="5" rx="2.5" fill="#FF5000"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34">
+  <!-- Icono de la pestania: el mismo del logo de RentAR (autito blanco sobre cuadrado azul) -->
+  <rect width="34" height="34" rx="9" fill="#0062E3"/>
+  <path d="M8 21h18l-2-6.5a2 2 0 0 0-1.9-1.5h-10.2a2 2 0 0 0-1.9 1.5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="12.5" cy="22.5" r="2.4" fill="#fff"/>
+  <circle cx="21.5" cy="22.5" r="2.4" fill="#fff"/>
 </svg>

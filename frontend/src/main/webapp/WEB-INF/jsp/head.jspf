@@ -14,10 +14,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sixt</title>
+    <title>RentAR · Alquiler de autos</title>
     <link rel="icon" type="image/svg+xml" href="${ctx}/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Roboto+Condensed:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
     <%-- Unico archivo de estilos del sistema (sin frameworks) --%>
-    <link href="${ctx}/css/sixt.css" rel="stylesheet">
+    <link href="${ctx}/css/rentar.css?v=4" rel="stylesheet">
 </head>

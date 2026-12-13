@@ -19,7 +19,7 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 // Reservas conocidas en 2028 y el reporte de ese año, numero por numero.
-// Precios del seed: Peugeot 206 (AUTO) $10.000 por dia, Toyota Hilux (CAMIONETA) $18.000 por dia.
+// Precios del seed: Volkswagen Polo (AUTO) $10.000 por dia, Volkswagen Tiguan (CAMIONETA) $18.000 por dia.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "spring.datasource.url=jdbc:h2:mem:reportes-api;DB_CLOSE_DELAY=-1",
         "spring.datasource.driver-class-name=org.h2.Driver",
@@ -97,9 +97,9 @@ class ReportesApiTest {
         long peugeot = idDe(vehiculos, "patente", "APG023");
         long hilux = idDe(vehiculos, "patente", "AE123CD");
 
-        // Pepe vende un 206 de Buenos Aires a Córdoba, 3 dias de marzo: $30.000
+        // Pepe vende un Polo de Buenos Aires a Córdoba, 3 dias de marzo: $30.000
         reservar(vendedor, pepe, ema, peugeot, ofi1, ofi2, "2028-03-10", "2028-03-12");
-        // Ema reserva online la Hilux en Buenos Aires, 2 dias de abril: $36.000
+        // Ema reserva online la Tiguan en Buenos Aires, 2 dias de abril: $36.000
         reservar(cliente, null, ema, hilux, ofi1, ofi1, "2028-04-01", "2028-04-02");
         // Una reserva de mayo que se cancela: no se factura, solo se cuenta
         long cancelada = reservar(vendedor, pepe, ema, hilux, ofi1, ofi1, "2028-05-01", "2028-05-01");
@@ -118,8 +118,8 @@ class ReportesApiTest {
         assertThat(reporte2028.get("promedio").decimalValue()).isEqualByComparingTo("33000");
         assertThat(reporte2028.get("canceladas").asLong()).isEqualTo(1);
         assertThat(reporte2028.get("diasAlquilado").asLong()).isEqualTo(5);
-        // 5 dias alquilados sobre 6 autos x 366 dias: 0,23 %, redondea a 0
-        assertThat(reporte2028.get("porVehiculo").size()).isEqualTo(6);
+        // 5 dias alquilados sobre 9 autos x 366 dias: 0,15 %, redondea a 0
+        assertThat(reporte2028.get("porVehiculo").size()).isEqualTo(9);
         assertThat(reporte2028.get("ocupacion").asInt()).isZero();
     }
 
@@ -127,7 +127,7 @@ class ReportesApiTest {
     void porVehiculoOrdenadoDeMayorAMenorFacturacion() {
         JsonNode filas = reporte2028.get("porVehiculo");
         assertThat(filas.get(0).get("descripcion").asText()).isEqualTo("AE123CD");
-        assertThat(filas.get(0).get("modelo").asText()).isEqualTo("Toyota Hilux");
+        assertThat(filas.get(0).get("modelo").asText()).isEqualTo("Volkswagen Tiguan");
         assertThat(filas.get(0).get("facturado").decimalValue()).isEqualByComparingTo("36000");
         assertThat(filas.get(0).get("diasAlquilado").asLong()).isEqualTo(2);
         assertThat(filas.get(1).get("descripcion").asText()).isEqualTo("APG023");

@@ -39,7 +39,7 @@ class CargaDatosInicialesTest {
             ciudades.add(oficina.getZona());
         }
         assertThat(ciudades).containsExactly("Buenos Aires", "Córdoba", "Rosario", "Mendoza");
-        assertThat(vehiculos.count()).isEqualTo(6);
+        assertThat(vehiculos.count()).isEqualTo(9);
         assertThat(reservas.count()).isEqualTo(11);
     }
 

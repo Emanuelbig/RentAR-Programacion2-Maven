@@ -1,12 +1,12 @@
     </main>
 
-    <%-- Footer negro en columnas, como sixt.com.ar --%>
+    <%-- Footer azul marino en columnas --%>
     <footer class="sx-footer">
         <div class="sx-contenedor">
             <div class="sx-footer-columnas">
                 <div>
-                    <a class="sx-logo" href="${ctx}/inicio">SIXT</a>
-                    <p class="sx-texto-gris">Gestión de reservas de autos.</p>
+                    <%@include file="logo.jspf" %>
+                    <p class="sx-texto-gris">Alquiler de autos en Buenos Aires.</p>
                 </div>
                 <c:if test="${not empty usuario}">
                     <div>
@@ -23,7 +23,7 @@
                 </div>
             </div>
             <div class="sx-footer-legal sx-texto-gris">
-                Proyecto académico. No está afiliado a Sixt.
+                Proyecto académico · Java 21, Spring Boot, JSP, MySQL y Docker · Foto de portada: Alexander Schimmeck / Unsplash
             </div>
         </div>
     </footer>

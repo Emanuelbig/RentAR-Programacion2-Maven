@@ -24,8 +24,8 @@ public class FiltroLogin extends HttpFilter {
     protected void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws IOException, ServletException {
         String ruta = request.getServletPath();
-        // Los estilos y el icono se ven sin sesion y se pueden guardar en cache
-        if (ruta.startsWith("/css/") || ruta.equals("/favicon.svg")) {
+        // Los estilos, las fotos y el icono se ven sin sesion (el login las usa) y se pueden guardar en cache
+        if (ruta.startsWith("/css/") || ruta.startsWith("/img/") || ruta.equals("/favicon.svg")) {
             chain.doFilter(request, response);
             return;
         }

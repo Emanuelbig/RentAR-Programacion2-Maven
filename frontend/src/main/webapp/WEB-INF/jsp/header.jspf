@@ -1,11 +1,11 @@
 <%@include file="head.jspf" %>
 <body>
 
-    <%-- Header negro: logo, menu segun los permisos del rol y usuario a la derecha --%>
+    <%-- Header azul marino: logo, menu segun los permisos del rol y usuario a la derecha --%>
     <header class="sx-header">
         <div class="sx-contenedor">
             <div class="sx-header-izq">
-                <a class="sx-logo" href="${ctx}/inicio">SIXT</a>
+                <%@include file="logo.jspf" %>
                 <nav class="sx-nav">
                     <%-- Los permisos son los efectivos (con la cascada) que devuelve el backend --%>
                     <c:if test="${usuario.permisos.contains('OFICINA:VER')}">
@@ -34,8 +34,10 @@
                 </nav>
             </div>
             <div class="sx-header-usuario">
-                <a href="${ctx}/mi-cuenta">
-                    <c:out value="${usuario.nombre}"/> <span class="sx-etiqueta"><c:out value="${usuario.rol}"/></span>
+                <%-- Circulo con la inicial del nombre, como en las apps de reservas --%>
+                <a href="${ctx}/mi-cuenta" class="sx-usuario">
+                    <span class="sx-avatar"><c:out value="${fn:toUpperCase(fn:substring(usuario.nombre, 0, 1))}"/></span>
+                    <span><c:out value="${usuario.nombre}"/> <span class="sx-etiqueta"><c:out value="${usuario.rol}"/></span></span>
                 </a>
                 <a href="${ctx}/logout" class="sx-btn sx-btn-fantasma">Salir</a>
             </div>

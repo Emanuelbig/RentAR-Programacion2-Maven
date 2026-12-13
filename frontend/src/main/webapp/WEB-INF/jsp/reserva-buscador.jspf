@@ -1,6 +1,6 @@
 <%-- Paso 1 de la reserva: oficinas y fechas. Es un GET: solo consulta, no guarda nada.
      Lo usan reservas.jsp (vendedor) y reservar.jsp (cliente); cada una define "accionReserva" antes de incluirlo --%>
-<form action="${ctx}${accionReserva}" method="GET" class="sx-buscador">
+<form action="${ctx}${accionReserva}" method="GET" class="sx-buscador-marino">
     <div class="sx-buscador-campos">
         <div class="sx-campo">
             <label for="oficinaOrigenId" class="sx-label">Retiro en</label>
@@ -31,7 +31,7 @@
             <input id="fechaHasta" name="fechaHasta" type="date" min="${empty param.fechaDesde ? hoy : fn:escapeXml(param.fechaDesde)}"
                    value="${fn:escapeXml(param.fechaHasta)}" class="sx-input" required>
         </div>
-        <%-- Naranja solo mientras es la accion principal; cuando ya hay resultados, lo principal es "Reservar" --%>
-        <button type="submit" class="sx-btn ${disponibles == null ? '' : 'sx-btn-oscuro'}">Buscar disponibles</button>
+        <%-- Azul solo mientras es la accion principal; cuando ya hay resultados, lo principal es "Confirmar reserva" --%>
+        <button type="submit" class="sx-btn ${disponibles == null ? '' : 'sx-btn-claro'}">Buscar</button>
     </div>
 </form>

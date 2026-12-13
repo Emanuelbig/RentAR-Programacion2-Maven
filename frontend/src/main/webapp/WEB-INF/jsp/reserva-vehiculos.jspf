@@ -2,63 +2,74 @@
      Variables que define la pantalla que lo incluye: "accionReserva" y "elegirCliente" (true para el vendedor) --%>
 <c:if test="${disponibles != null}">
     <section class="sx-separado">
-        <h2 class="sx-h3">Autos disponibles</h2>
-        <p class="sx-texto-gris">
-            Del <c:out value="${param.fechaDesde}"/> al <c:out value="${param.fechaHasta}"/>.
-            Marcá uno o más e indicá con cuántos litros de nafta salen.
-        </p>
 
         <c:choose>
             <c:when test="${empty disponibles}">
                 <div class="sx-mensaje sx-mensaje-aviso">No hay autos libres en esas fechas. Probá con otro rango.</div>
             </c:when>
             <c:otherwise>
-                <form action="${ctx}${accionReserva}" method="POST">
+                <form action="${ctx}${accionReserva}" method="POST" class="sx-resultados">
                     <%-- Lo que se eligio en el paso 1 viaja oculto, para no pedirlo de nuevo --%>
                     <input type="hidden" name="oficinaOrigenId" value="${fn:escapeXml(param.oficinaOrigenId)}">
                     <input type="hidden" name="oficinaDestinoId" value="${fn:escapeXml(param.oficinaDestinoId)}">
                     <input type="hidden" name="fechaDesde" value="${fn:escapeXml(param.fechaDesde)}">
                     <input type="hidden" name="fechaHasta" value="${fn:escapeXml(param.fechaHasta)}">
 
-                    <c:if test="${elegirCliente}">
-                        <div class="sx-campo sx-campo-angosto">
-                            <label for="clienteId" class="sx-label">Cliente</label>
-                            <select id="clienteId" name="clienteId" class="sx-select" required>
-                                <c:forEach var="persona" items="${personas}">
-                                    <c:if test="${persona.rol.permisosEfectivos.contains('RESERVA:ALQUILAR')}">
-                                        <option value="${persona.id}" ${persona.id == param.clienteId ? 'selected' : ''}><c:out value="${persona.nombre}"/></option>
-                                    </c:if>
-                                </c:forEach>
-                            </select>
+                    <%-- Barra azul marino: resumen de la busqueda y la accion principal (el unico boton azul) --%>
+                    <div class="sx-barra-reserva">
+                        <div>
+                            <span class="sx-texto-gris">Del <c:out value="${param.fechaDesde}"/> al <c:out value="${param.fechaHasta}"/></span>
+                            <div class="sx-h3">${fn:length(disponibles)} autos libres</div>
                         </div>
-                    </c:if>
-
-                    <div class="sx-grilla">
-                        <c:forEach var="vehiculo" items="${disponibles}">
-                            <div class="sx-card sx-card-auto">
-                                <div class="sx-card-cuerpo">
-                                    <span class="sx-etiqueta"><c:out value="${vehiculo.modelo.tipo.nombre}"/></span>
-                                    <h3 class="sx-h3 sx-titulo-auto"><c:out value="${vehiculo.modelo.marca} ${vehiculo.modelo.nombre}"/></h3>
-                                    <p class="sx-texto-gris">
-                                        <c:out value="${vehiculo.patente}"/> · <c:out value="${vehiculo.color}"/> · ${vehiculo.anio}<br>
-                                        Hoy está en <c:out value="${vehiculo.oficina.zona}"/>
-                                    </p>
-                                    <p class="sx-subtitulo">$ <fmt:formatNumber value="${vehiculo.modelo.tipo.precio}" minFractionDigits="2" maxFractionDigits="2"/> <span class="sx-chico">por día</span></p>
-
-                                    <label class="sx-check">
-                                        <input type="checkbox" name="vehiculoId" value="${vehiculo.id}">
-                                        <span class="sx-negrita">Elegir este auto</span>
-                                    </label>
-                                    <label for="nafta-${vehiculo.id}" class="sx-label">Litros de nafta</label>
-                                    <input id="nafta-${vehiculo.id}" name="litrosNafta_${vehiculo.id}" type="number" min="0" step="1"
-                                           value="0" class="sx-input">
-                                </div>
+                        <c:if test="${elegirCliente}">
+                            <div class="sx-campo sx-campo-angosto">
+                                <label for="clienteId" class="sx-label">Cliente</label>
+                                <select id="clienteId" name="clienteId" class="sx-select" required>
+                                    <c:forEach var="persona" items="${personas}">
+                                        <c:if test="${persona.rol.permisosEfectivos.contains('RESERVA:ALQUILAR')}">
+                                            <option value="${persona.id}" ${persona.id == param.clienteId ? 'selected' : ''}><c:out value="${persona.nombre}"/></option>
+                                        </c:if>
+                                    </c:forEach>
+                                </select>
                             </div>
-                        </c:forEach>
+                        </c:if>
+                        <button type="submit" class="sx-btn">Confirmar reserva</button>
                     </div>
 
-                    <%-- La accion principal de la pantalla: el unico boton naranja --%>
-                    <button type="submit" class="sx-btn sx-separado">Reservar</button>
+                    <h2 class="sx-h3">Elegí uno o más autos</h2>
+
+                    <c:forEach var="vehiculo" items="${disponibles}">
+                        <%-- La foto sale del nombre del modelo (ej: "Polo" -> img/autos/polo.png); si no hay, una generica --%>
+                        <c:set var="foto" value="${fn:toLowerCase(fn:replace(vehiculo.modelo.nombre, ' ', '-'))}" />
+                        <article class="sx-card-auto">
+                            <img src="${ctx}/img/autos/${fn:escapeXml(foto)}.png" alt="<c:out value='${vehiculo.modelo.marca} ${vehiculo.modelo.nombre}'/>"
+                                 onerror="this.onerror = null; this.src = '${ctx}/img/autos/generico.png'">
+
+                            <div>
+                                <span class="sx-etiqueta"><c:out value="${vehiculo.modelo.tipo.nombre}"/></span>
+                                <h3 class="sx-h3 sx-titulo-auto"><c:out value="${vehiculo.modelo.marca} ${vehiculo.modelo.nombre}"/></h3>
+                                <span class="sx-texto-gris">o similar · hoy está en <c:out value="${vehiculo.oficina.zona}"/></span>
+                                <div class="sx-chips-auto">
+                                    <span class="sx-chip-dato"><c:out value="${vehiculo.patente}"/></span>
+                                    <span class="sx-chip-dato"><c:out value="${vehiculo.color}"/></span>
+                                    <span class="sx-chip-dato">${vehiculo.anio}</span>
+                                </div>
+                            </div>
+
+                            <div class="sx-precio-auto">
+                                <span class="sx-texto-gris">Desde</span>
+                                <div class="sx-precio">$ <fmt:formatNumber value="${vehiculo.modelo.tipo.precio}" maxFractionDigits="0"/></div>
+                                <span class="sx-texto-gris">por día</span>
+                                <label class="sx-nafta" for="nafta-${vehiculo.id}">Nafta (L)
+                                    <input id="nafta-${vehiculo.id}" name="litrosNafta_${vehiculo.id}" type="number" min="0" step="1" value="0" class="sx-input">
+                                </label>
+                                <%-- El checkbox se ve como boton: al tildarlo la card se marca en azul (CSS :has) --%>
+                                <label class="sx-elegir">
+                                    <input type="checkbox" name="vehiculoId" value="${vehiculo.id}"> Elegir
+                                </label>
+                            </div>
+                        </article>
+                    </c:forEach>
                 </form>
             </c:otherwise>
         </c:choose>

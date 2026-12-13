@@ -1,6 +1,10 @@
-# Sixt - Gestión de reservas de autos
+# RentAR - Alquiler de autos
 
-TP de Programación II - Grupo H.
+TP de Programación II (INSPT-UTN) - Grupo H.
+
+Sistema de reservas de autos con roles (cliente, vendedor, administrador). Empezó
+como un sistema inspirado en Sixt y en la rama `rediseno-rentar` pasó a llamarse
+**RentAR**, con un diseño propio (ver [Diseño](#diseño-rentar)).
 
 El proyecto está separado en dos aplicaciones, igual que en la biblioteca:
 
@@ -48,7 +52,7 @@ Todo vive en `backend/src/main/java/com/sixt/`:
 | `servicio/reporte/` | Reportes de facturación y ocupación |
 | `controlador/` | Endpoints REST (`@RestController`) |
 | `excepcion/` | Excepciones propias y `ManejadorDeErrores`, que las convierte en respuestas HTTP |
-| `configuracion/` | `CargaDatosIniciales`: datos de ejemplo |
+| `configuracion/` | `CargaDatosIniciales`: datos de ejemplo (personas, oficinas, flota y reservas) |
 | `seguridad/` | Login, JWT, usuarios, roles y permisos. Es independiente del resto: `ArquitecturaTest` falla si importa algo de la plataforma |
 
 ## Levantarlo con Docker
@@ -88,6 +92,31 @@ calculan desde el día de arranque, así los reportes del año siempre tienen da
 | `admin@sixt.com.ar` | `admin123` | ADMIN | Oficinas, vehículos, catálogo, personas, reservas, reportes; roles solo lectura |
 | `pepe@sixt.com.ar`, `lucia@sixt.com.ar` | `vendedor123` | VENDEDOR | Reservas y clientes; vehículos y oficinas solo lectura |
 | `ema@gmail.com`, `martin@gmail.com`, `sofia@gmail.com`, `juan@gmail.com` | `cliente123` | CLIENTE | Reservar y Mis reservas |
+
+### Flota de ejemplo
+
+Un auto por cada foto de `frontend/src/main/webapp/img/autos/`:
+
+| Patente | Auto | Tipo (precio por día) | Oficina inicial |
+|---|---|---|---|
+| APG023 | Volkswagen Polo azul | AUTO ($10.000) | Buenos Aires |
+| AE123CD | Volkswagen Tiguan azul | CAMIONETA ($18.000) | Buenos Aires |
+| AF456GH | Renault Clio rojo | AUTO | Córdoba |
+| AG789JK | Renault Duster blanca | SUV ($15.000) | Rosario |
+| AD321LM | Nissan Sentra plateado | AUTO | Córdoba |
+| AH654NP | Toyota Corolla blanco | AUTO | Córdoba |
+| AI111QR | Volkswagen Vento gris | AUTO | Buenos Aires |
+| AJ222ST | Opel Corsa gris | AUTO | Buenos Aires |
+| AK333UV | Nissan Leaf blanco | AUTO | Buenos Aires |
+
+La carga de ejemplo **solo corre con la base vacía**. Para ver esta flota en una
+base que ya tenía los autos anteriores (Peugeot 206, Hilux, Cronos, Tracker,
+Amarok) hay que empezar de cero:
+
+```bash
+docker compose down -v        # borra el volumen de MySQL y TODOS sus datos
+docker compose up -d --build  # la base arranca vacia y se cargan roles y datos de ejemplo
+```
 
 ## Permisos
 
@@ -152,6 +181,39 @@ Cada rol ve solo las pantallas de sus permisos. Si entra a una sin permiso,
 
 Los botones de alta, edición y baja solo aparecen si el usuario tiene el permiso,
 pero esto es solo visual: la decisión real la toma siempre el backend.
+
+## Diseño (RentAR)
+
+Todo el estilo está en un solo archivo, [css/rentar.css](frontend/src/main/webapp/css/rentar.css),
+sin frameworks. Las clases conservan el prefijo `sx-` de la versión anterior, así
+que cambiar el CSS cambió las 15 pantallas sin tocar sus tablas ni formularios.
+
+- **Colores**: azul marino `#05203C` (header, footer, buscador), azul `#0062E3`
+  (acción principal y links), fondo gris azulado `#EFF3F8` y cards blancas con sombra suave.
+- **Tipografía**: Figtree (Google Fonts), títulos en negrita 800 sin mayúsculas.
+- **Logo**: autito blanco sobre un cuadrado azul + "Rent**AR**", en
+  [logo.jspf](frontend/src/main/webapp/WEB-INF/jsp/logo.jspf) (lo incluyen header,
+  login y footer) y en `favicon.svg`.
+- **Regla**: un solo botón azul por pantalla, el de la acción principal.
+
+Pantallas que cambiaron de estructura (además del estilo):
+
+| Archivo | Qué tiene ahora |
+|---|---|
+| `login.jsp` | Portada con foto de la Av. 9 de Julio, card para ingresar, franja de ventajas, autos de muestra y "tres pasos" |
+| `reservar.jsp` + `reserva-buscador.jspf` | Portada con foto y buscador en una card azul marino con campos blancos |
+| `reserva-vehiculos.jspf` | Cards horizontales con la foto del auto, datos, precio por día y el checkbox "Elegir" con forma de botón (la card se marca en azul con CSS `:has`, sin JavaScript); barra azul marino con "Confirmar reserva" |
+| `header.jspf` / `footer.jspf` | Logo de RentAR, círculo con la inicial del usuario y link activo como píldora azul |
+
+**Fotos**
+
+- Portada: `img/hero-9-de-julio.jpg`, de Alexander Schimmeck en
+  [Unsplash](https://unsplash.com/photos/ifHKdVfSf9E) (licencia de Unsplash, uso libre).
+- Autos: `img/autos/<modelo>.png`. La foto de cada auto se elige por el **nombre
+  del modelo** en minúsculas y con guiones en vez de espacios (`Polo` → `polo.png`).
+  Si un modelo no tiene foto se muestra `generico.png`. Para agregar un modelo con
+  foto: cargar el modelo desde *Catálogo* y copiar el PNG (fondo transparente,
+  300 × 199) con ese nombre.
 
 ## Reglas de negocio
 

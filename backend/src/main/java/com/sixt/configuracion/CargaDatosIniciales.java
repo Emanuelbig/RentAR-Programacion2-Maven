@@ -82,36 +82,44 @@ public class CargaDatosIniciales implements CommandLineRunner {
         TipoModelo camioneta = tipoModelo("CAMIONETA", "18000");
         TipoModelo suv = tipoModelo("SUV", "15000");
 
-        Modelo p206 = modelo("206", "Peugeot", auto);
-        Modelo hilux = modelo("Hilux", "Toyota", camioneta);
-        Modelo cronos = modelo("Cronos", "Fiat", auto);
-        Modelo tracker = modelo("Tracker", "Chevrolet", suv);
-        Modelo amarok = modelo("Amarok", "Volkswagen", camioneta);
+        // Modelos y flota: uno por cada foto de frontend/webapp/img/autos (la foto se busca por el nombre del modelo)
+        Modelo polo = modelo("Polo", "Volkswagen", auto);
+        Modelo tiguan = modelo("Tiguan", "Volkswagen", camioneta);
+        Modelo clio = modelo("Clio", "Renault", auto);
+        Modelo duster = modelo("Duster", "Renault", suv);
+        Modelo sentra = modelo("Sentra", "Nissan", auto);
+        Modelo corolla = modelo("Corolla", "Toyota", auto);
+        Modelo vento = modelo("Vento", "Volkswagen", auto);
+        Modelo corsa = modelo("Corsa", "Opel", auto);
+        Modelo leaf = modelo("Leaf", "Nissan", auto);
 
         // Flota: cada auto en la oficina donde termino su ultima reserva devuelta
-        Vehiculo peugeot = vehiculo("APG023", "violeta", 2010, p206, buenosAires);
-        Vehiculo camionetaHilux = vehiculo("AE123CD", "blanco", 2022, hilux, buenosAires);
-        Vehiculo cronosRojo = vehiculo("AF456GH", "rojo", 2023, cronos, cordoba);
-        Vehiculo trackerGris = vehiculo("AG789JK", "gris", 2024, tracker, rosario);
-        Vehiculo amarokNegra = vehiculo("AD321LM", "negro", 2021, amarok, cordoba);
-        Vehiculo cronosBlanco = vehiculo("AH654NP", "blanco", 2024, cronos, cordoba);
+        Vehiculo poloAzul = vehiculo("APG023", "azul", 2023, polo, buenosAires);
+        Vehiculo tiguanAzul = vehiculo("AE123CD", "azul", 2022, tiguan, buenosAires);
+        Vehiculo clioRojo = vehiculo("AF456GH", "rojo", 2023, clio, cordoba);
+        Vehiculo dusterBlanca = vehiculo("AG789JK", "blanco", 2024, duster, rosario);
+        Vehiculo sentraGris = vehiculo("AD321LM", "plateado", 2021, sentra, cordoba);
+        Vehiculo corollaBlanco = vehiculo("AH654NP", "blanco", 2024, corolla, cordoba);
+        vehiculo("AI111QR", "gris", 2024, vento, buenosAires);
+        vehiculo("AJ222ST", "gris", 2023, corsa, buenosAires);
+        vehiculo("AK333UV", "blanco", 2024, leaf, buenosAires);
 
         // Reservas ya devueltas (historial para los reportes)
-        reserva(sofia, pepe, buenosAires, buenosAires, -150, -148, Estado.DEVUELTA, peugeot, camionetaHilux);
-        reserva(martin, lucia, cordoba, rosario, -120, -116, Estado.DEVUELTA, cronosRojo);
-        reserva(martin, null, rosario, rosario, -90, -85, Estado.DEVUELTA, trackerGris);
-        reserva(ema, lucia, rosario, cordoba, -60, -57, Estado.DEVUELTA, cronosRojo);
-        reserva(ema, pepe, buenosAires, buenosAires, -45, -43, Estado.DEVUELTA, peugeot);
-        reserva(juan, pepe, mendoza, cordoba, -30, -26, Estado.DEVUELTA, amarokNegra);
-        reserva(sofia, lucia, cordoba, cordoba, -10, -8, Estado.DEVUELTA, cronosBlanco);
-        reserva(juan, null, buenosAires, buenosAires, -5, -3, Estado.DEVUELTA, camionetaHilux);
+        reserva(sofia, pepe, buenosAires, buenosAires, -150, -148, Estado.DEVUELTA, poloAzul, tiguanAzul);
+        reserva(martin, lucia, cordoba, rosario, -120, -116, Estado.DEVUELTA, clioRojo);
+        reserva(martin, null, rosario, rosario, -90, -85, Estado.DEVUELTA, dusterBlanca);
+        reserva(ema, lucia, rosario, cordoba, -60, -57, Estado.DEVUELTA, clioRojo);
+        reserva(ema, pepe, buenosAires, buenosAires, -45, -43, Estado.DEVUELTA, poloAzul);
+        reserva(juan, pepe, mendoza, cordoba, -30, -26, Estado.DEVUELTA, sentraGris);
+        reserva(sofia, lucia, cordoba, cordoba, -10, -8, Estado.DEVUELTA, corollaBlanco);
+        reserva(juan, null, buenosAires, buenosAires, -5, -3, Estado.DEVUELTA, tiguanAzul);
 
         // Una cancelada: no se factura, aparece en el contador de canceladas
-        reserva(martin, lucia, rosario, rosario, -20, -18, Estado.CANCELADA, trackerGris);
+        reserva(martin, lucia, rosario, rosario, -20, -18, Estado.CANCELADA, dusterBlanca);
 
         // Proximas reservas, todavia sin retirar
-        reserva(ema, lucia, cordoba, mendoza, 10, 13, Estado.PENDIENTE, cronosRojo);
-        reserva(sofia, null, rosario, buenosAires, 15, 18, Estado.PENDIENTE, trackerGris);
+        reserva(ema, lucia, cordoba, mendoza, 10, 13, Estado.PENDIENTE, clioRojo);
+        reserva(sofia, null, rosario, buenosAires, 15, 18, Estado.PENDIENTE, dusterBlanca);
     }
 
     // Primero la cuenta (app seguridad) y despues la persona, que comparte su id
