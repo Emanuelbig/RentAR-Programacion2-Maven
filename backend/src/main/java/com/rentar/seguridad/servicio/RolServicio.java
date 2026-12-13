@@ -1,14 +1,14 @@
-package com.sixt.seguridad.servicio;
+package com.rentar.seguridad.servicio;
 
-import com.sixt.excepcion.ConflictoExcepcion;
-import com.sixt.excepcion.DatosInvalidosExcepcion;
-import com.sixt.excepcion.RecursoNoEncontradoExcepcion;
-import com.sixt.seguridad.dto.DatosRol;
-import com.sixt.seguridad.dto.RecursoInfo;
-import com.sixt.seguridad.modelo.Permiso;
-import com.sixt.seguridad.modelo.Recurso;
-import com.sixt.seguridad.modelo.Rol;
-import com.sixt.seguridad.repositorio.RolRepositorio;
+import com.rentar.excepcion.ConflictoExcepcion;
+import com.rentar.excepcion.DatosInvalidosExcepcion;
+import com.rentar.excepcion.RecursoNoEncontradoExcepcion;
+import com.rentar.seguridad.dto.DatosRol;
+import com.rentar.seguridad.dto.RecursoInfo;
+import com.rentar.seguridad.modelo.Permiso;
+import com.rentar.seguridad.modelo.Recurso;
+import com.rentar.seguridad.modelo.Rol;
+import com.rentar.seguridad.repositorio.RolRepositorio;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;

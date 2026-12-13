@@ -1,4 +1,4 @@
-package com.sixt.modelo;
+package com.rentar.modelo;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

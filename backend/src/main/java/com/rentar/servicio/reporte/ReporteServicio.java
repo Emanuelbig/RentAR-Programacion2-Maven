@@ -1,13 +1,13 @@
-package com.sixt.servicio.reporte;
+package com.rentar.servicio.reporte;
 
-import com.sixt.modelo.DetalleReserva;
-import com.sixt.modelo.Oficina;
-import com.sixt.modelo.Persona;
-import com.sixt.modelo.Reserva;
-import com.sixt.modelo.Vehiculo;
-import com.sixt.repositorio.OficinaRepositorio;
-import com.sixt.repositorio.ReservaRepositorio;
-import com.sixt.repositorio.VehiculoRepositorio;
+import com.rentar.modelo.DetalleReserva;
+import com.rentar.modelo.Oficina;
+import com.rentar.modelo.Persona;
+import com.rentar.modelo.Reserva;
+import com.rentar.modelo.Vehiculo;
+import com.rentar.repositorio.OficinaRepositorio;
+import com.rentar.repositorio.ReservaRepositorio;
+import com.rentar.repositorio.VehiculoRepositorio;
 import java.math.BigDecimal;
 import java.time.YearMonth;
 import java.util.ArrayList;

@@ -1,9 +1,9 @@
-package com.sixt.seguridad;
+package com.rentar.seguridad;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.sixt.seguridad.repositorio.RolRepositorio;
-import com.sixt.seguridad.repositorio.UsuarioRepositorio;
+import com.rentar.seguridad.repositorio.RolRepositorio;
+import com.rentar.seguridad.repositorio.UsuarioRepositorio;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -56,7 +56,7 @@ class RolesApiTest {
     // Crea una persona con ese rol y devuelve su email (contraseña: prueba123)
     private String crearPersona(String token, long rolId) throws Exception {
         int numero = secuencia.incrementAndGet();
-        String email = "persona" + numero + "@sixt.com.ar";
+        String email = "persona" + numero + "@rentar.com.ar";
         var datos = new LinkedHashMap<String, Object>(Map.of("dni", numero, "nombre", "Persona " + numero,
                 "direccion", "Av. Corrientes 123", "email", email, "telefono", "1122334455",
                 "rolId", rolId, "contrasenia", "prueba123"));
@@ -71,7 +71,7 @@ class RolesApiTest {
 
     @Test
     void elSysadminCreaUnRolNuevoQueSeAplicaEnVivo() throws Exception {
-        var sysadmin = login("sysadmin@sixt.com.ar", "sysadmin123");
+        var sysadmin = login("sysadmin@rentar.com.ar", "sysadmin123");
         long auditor = crearRol(sysadmin, "auditor", "VEHICULO:VER", "OFICINA:VER", "RESERVA:VER");
         var token = login(crearPersona(sysadmin, auditor), "prueba123");
 
@@ -83,7 +83,7 @@ class RolesApiTest {
 
     @Test
     void elCatalogoYLosPermisosInvalidos() throws Exception {
-        var sysadmin = login("sysadmin@sixt.com.ar", "sysadmin123");
+        var sysadmin = login("sysadmin@rentar.com.ar", "sysadmin123");
         var catalogo = json.readTree(enviar(sysadmin, "GET", "/api/permisos", null).body());
         assertThat(catalogo.size()).isEqualTo(7);
         assertThat(catalogo.toString()).contains("VEHICULO:ADMINISTRAR", "RESERVA:VER_PROPIAS");
@@ -98,7 +98,7 @@ class RolesApiTest {
 
     @Test
     void nadieOtorgaPermisosQueNoTiene() throws Exception {
-        var sysadmin = login("sysadmin@sixt.com.ar", "sysadmin123");
+        var sysadmin = login("sysadmin@rentar.com.ar", "sysadmin123");
         // Un encargado de roles que no administra vehiculos
         long encargado = crearRol(sysadmin, "ENCARGADO_ROLES", "ROL:ADMINISTRAR", "USUARIO:ADMINISTRAR", "OFICINA:VER");
         var token = login(crearPersona(sysadmin, encargado), "prueba123");
@@ -113,28 +113,28 @@ class RolesApiTest {
         assertThat(enviar(token, "PUT", "/api/roles/" + rol("SYSADMIN"), vacio).statusCode()).isEqualTo(403);
         assertThat(enviar(token, "DELETE", "/api/roles/" + rol("ADMIN"), null).statusCode()).isEqualTo(403);
         var datos = new LinkedHashMap<String, Object>(Map.of("dni", secuencia.incrementAndGet(), "nombre", "Otro",
-                "direccion", "Av. 1", "email", "otro" + secuencia.get() + "@sixt.com.ar", "telefono", "1122334455",
+                "direccion", "Av. 1", "email", "otro" + secuencia.get() + "@rentar.com.ar", "telefono", "1122334455",
                 "rolId", rol("SYSADMIN"), "contrasenia", "prueba123"));
         assertThat(enviar(token, "POST", "/api/personas", datos).statusCode()).isEqualTo(403);
     }
 
     @Test
     void nadieModificaSuPropioRolNiSeDaDeBaja() throws Exception {
-        var sysadmin = login("sysadmin@sixt.com.ar", "sysadmin123");
-        long propio = usuarios.findByEmailIgnoreCase("sysadmin@sixt.com.ar").orElseThrow().getId();
+        var sysadmin = login("sysadmin@rentar.com.ar", "sysadmin123");
+        long propio = usuarios.findByEmailIgnoreCase("sysadmin@rentar.com.ar").orElseThrow().getId();
         var cambio = Map.of("nombre", "SYSADMIN", "permisos", List.of("ROL:ADMINISTRAR"));
 
         assertThat(enviar(sysadmin, "PUT", "/api/roles/" + rol("SYSADMIN"), cambio).statusCode()).isEqualTo(403);
         assertThat(enviar(sysadmin, "DELETE", "/api/roles/" + rol("SYSADMIN"), null).statusCode()).isEqualTo(403);
         assertThat(enviar(sysadmin, "DELETE", "/api/personas/" + propio, null).statusCode()).isEqualTo(403);
         var datos = Map.of("dni", 2, "nombre", "Sysadmin inicial", "direccion", "Av. Corrientes 1000",
-                "email", "sysadmin@sixt.com.ar", "telefono", "1100000001", "rolId", rol("ADMIN"));
+                "email", "sysadmin@rentar.com.ar", "telefono", "1100000001", "rolId", rol("ADMIN"));
         assertThat(enviar(sysadmin, "PUT", "/api/personas/" + propio, datos).statusCode()).isEqualTo(403);
     }
 
     @Test
     void noSeBorraUnRolConUsuariosYSiUnoSinUsuarios() throws Exception {
-        var sysadmin = login("sysadmin@sixt.com.ar", "sysadmin123");
+        var sysadmin = login("sysadmin@rentar.com.ar", "sysadmin123");
         assertThat(enviar(sysadmin, "DELETE", "/api/roles/" + rol("VENDEDOR"), null).statusCode()).isEqualTo(409);
         long libre = crearRol(sysadmin, "TEMPORAL", "OFICINA:VER");
         assertThat(enviar(sysadmin, "DELETE", "/api/roles/" + libre, null).statusCode()).isEqualTo(204);
@@ -142,7 +142,7 @@ class RolesApiTest {
 
     @Test
     void unUsuarioDadoDeBajaPierdeElAccesoAunqueSuTokenNoHayaVencido() throws Exception {
-        var sysadmin = login("sysadmin@sixt.com.ar", "sysadmin123");
+        var sysadmin = login("sysadmin@rentar.com.ar", "sysadmin123");
         String email = crearPersona(sysadmin, rol("VENDEDOR"));
         var token = login(email, "prueba123");
         assertThat(enviar(token, "GET", "/api/sesion", null).statusCode()).isEqualTo(200);

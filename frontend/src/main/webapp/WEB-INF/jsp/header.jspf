@@ -7,30 +7,8 @@
             <div class="sx-header-izq">
                 <%@include file="logo.jspf" %>
                 <nav class="sx-nav">
-                    <%-- Los permisos son los efectivos (con la cascada) que devuelve el backend --%>
-                    <c:if test="${usuario.permisos.contains('OFICINA:VER')}">
-                        <a href="${ctx}/oficinas"  class="${ruta == '/oficinas'  ? 'sx-nav-activo' : ''}">Oficinas</a>
-                    </c:if>
-                    <c:if test="${usuario.permisos.contains('VEHICULO:VER')}">
-                        <a href="${ctx}/vehiculos" class="${ruta == '/vehiculos' ? 'sx-nav-activo' : ''}">Vehículos</a>
-                        <a href="${ctx}/modelos"   class="${ruta == '/modelos' or ruta == '/tipos' ? 'sx-nav-activo' : ''}">Catálogo</a>
-                    </c:if>
-                    <c:if test="${usuario.permisos.contains('USUARIO:VER') or usuario.permisos.contains('CLIENTE:VER')}">
-                        <a href="${ctx}/personas"  class="${ruta == '/personas'  ? 'sx-nav-activo' : ''}">Personas</a>
-                    </c:if>
-                    <c:if test="${usuario.permisos.contains('ROL:VER')}">
-                        <a href="${ctx}/roles"     class="${ruta == '/roles'     ? 'sx-nav-activo' : ''}">Roles</a>
-                    </c:if>
-                    <c:if test="${usuario.permisos.contains('RESERVA:VER')}">
-                        <a href="${ctx}/reservas" class="${ruta == '/reservas' ? 'sx-nav-activo' : ''}">Reservas</a>
-                    </c:if>
-                    <c:if test="${usuario.permisos.contains('RESERVA:ALQUILAR')}">
-                        <a href="${ctx}/reservar" class="${ruta == '/reservar' ? 'sx-nav-activo' : ''}">Reservar</a>
-                        <a href="${ctx}/mis-reservas" class="${ruta == '/mis-reservas' ? 'sx-nav-activo' : ''}">Mis reservas</a>
-                    </c:if>
-                    <c:if test="${usuario.permisos.contains('REPORTE:VER')}">
-                        <a href="${ctx}/reportes" class="${ruta == '/reportes' ? 'sx-nav-activo' : ''}">Reportes</a>
-                    </c:if>
+                    <%-- Los modulos se eligen desde las cards del inicio; aca solo queda volver al inicio --%>
+                    <a href="${ctx}/inicio" class="${ruta == '/inicio' ? 'sx-nav-activo' : ''}">Inicio</a>
                 </nav>
             </div>
             <div class="sx-header-usuario">
@@ -45,6 +23,27 @@
     </header>
 
     <main class="sx-contenedor sx-principal">
+
+        <%-- Carrusel de modulos: pasar al anterior o al siguiente sin volver al inicio.
+             Los puntos del medio son todos los modulos del rol; el resaltado es el actual --%>
+        <c:if test="${not empty moduloActual}">
+            <nav class="sx-carrusel" aria-label="Módulos">
+                <a href="${ctx}${moduloAnterior.ruta}" class="sx-carrusel-paso">
+                    <span class="sx-carrusel-flecha">‹</span>
+                    <span><small>Anterior</small>${moduloAnterior.icono} ${moduloAnterior.nombre}</span>
+                </a>
+                <div class="sx-carrusel-puntos">
+                    <c:forEach var="modulo" items="${modulos}">
+                        <a href="${ctx}${modulo.ruta}" title="${modulo.nombre}"
+                           class="sx-carrusel-punto ${modulo.ruta == moduloActual.ruta ? 'sx-carrusel-actual' : ''}">${modulo.icono}<span>${modulo.nombre}</span></a>
+                    </c:forEach>
+                </div>
+                <a href="${ctx}${moduloSiguiente.ruta}" class="sx-carrusel-paso sx-carrusel-siguiente">
+                    <span><small>Siguiente</small>${moduloSiguiente.icono} ${moduloSiguiente.nombre}</span>
+                    <span class="sx-carrusel-flecha">›</span>
+                </a>
+            </nav>
+        </c:if>
 
         <%-- c:out escapa el texto: si el mensaje trae "<script>", se muestra como texto y no se ejecuta --%>
         <c:if test="${not empty error}">

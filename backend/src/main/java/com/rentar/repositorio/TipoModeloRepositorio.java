@@ -1,6 +1,6 @@
-package com.sixt.repositorio;
+package com.rentar.repositorio;
 
-import com.sixt.modelo.TipoModelo;
+import com.rentar.modelo.TipoModelo;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface TipoModeloRepositorio extends JpaRepository<TipoModelo, Long> {

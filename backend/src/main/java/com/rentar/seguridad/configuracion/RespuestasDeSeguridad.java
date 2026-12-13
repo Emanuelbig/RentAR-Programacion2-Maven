@@ -1,4 +1,4 @@
-package com.sixt.seguridad.configuracion;
+package com.rentar.seguridad.configuracion;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

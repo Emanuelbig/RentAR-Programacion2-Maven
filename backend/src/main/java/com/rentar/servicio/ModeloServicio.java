@@ -1,14 +1,14 @@
-package com.sixt.servicio;
+package com.rentar.servicio;
 
-import com.sixt.dto.DatosModelo;
-import com.sixt.dto.DatosTipoModelo;
-import com.sixt.excepcion.ConflictoExcepcion;
-import com.sixt.excepcion.RecursoNoEncontradoExcepcion;
-import com.sixt.modelo.Modelo;
-import com.sixt.modelo.TipoModelo;
-import com.sixt.repositorio.ModeloRepositorio;
-import com.sixt.repositorio.TipoModeloRepositorio;
-import com.sixt.repositorio.VehiculoRepositorio;
+import com.rentar.dto.DatosModelo;
+import com.rentar.dto.DatosTipoModelo;
+import com.rentar.excepcion.ConflictoExcepcion;
+import com.rentar.excepcion.RecursoNoEncontradoExcepcion;
+import com.rentar.modelo.Modelo;
+import com.rentar.modelo.TipoModelo;
+import com.rentar.repositorio.ModeloRepositorio;
+import com.rentar.repositorio.TipoModeloRepositorio;
+import com.rentar.repositorio.VehiculoRepositorio;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

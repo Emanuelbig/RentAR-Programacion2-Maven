@@ -1,8 +1,8 @@
-package com.sixt.seguridad.controlador;
+package com.rentar.seguridad.controlador;
 
-import com.sixt.seguridad.dto.CambioContrasenia;
-import com.sixt.seguridad.servicio.UsuarioActual;
-import com.sixt.seguridad.servicio.UsuarioServicio;
+import com.rentar.seguridad.dto.CambioContrasenia;
+import com.rentar.seguridad.servicio.UsuarioActual;
+import com.rentar.seguridad.servicio.UsuarioServicio;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

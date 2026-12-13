@@ -1,6 +1,6 @@
-package com.sixt.servicio.reporte;
+package com.rentar.servicio.reporte;
 
-import com.sixt.excepcion.DatosInvalidosExcepcion;
+import com.rentar.excepcion.DatosInvalidosExcepcion;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;

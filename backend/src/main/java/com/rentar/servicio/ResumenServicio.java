@@ -1,9 +1,9 @@
-package com.sixt.servicio;
+package com.rentar.servicio;
 
-import com.sixt.repositorio.OficinaRepositorio;
-import com.sixt.repositorio.PersonaRepositorio;
-import com.sixt.repositorio.ReservaRepositorio;
-import com.sixt.repositorio.VehiculoRepositorio;
+import com.rentar.repositorio.OficinaRepositorio;
+import com.rentar.repositorio.PersonaRepositorio;
+import com.rentar.repositorio.ReservaRepositorio;
+import com.rentar.repositorio.VehiculoRepositorio;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

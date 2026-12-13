@@ -1,12 +1,12 @@
-package com.sixt.controlador;
+package com.rentar.controlador;
 
-import com.sixt.dto.NuevaReserva;
-import com.sixt.excepcion.AccesoDenegadoExcepcion;
-import com.sixt.modelo.Reserva;
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Recurso;
-import com.sixt.seguridad.servicio.UsuarioActual;
-import com.sixt.servicio.ReservaServicio;
+import com.rentar.dto.NuevaReserva;
+import com.rentar.excepcion.AccesoDenegadoExcepcion;
+import com.rentar.modelo.Reserva;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Recurso;
+import com.rentar.seguridad.servicio.UsuarioActual;
+import com.rentar.servicio.ReservaServicio;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;

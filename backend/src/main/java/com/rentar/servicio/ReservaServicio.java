@@ -1,22 +1,23 @@
-package com.sixt.servicio;
+package com.rentar.servicio;
 
-import com.sixt.dto.NuevaReserva;
-import com.sixt.dto.NuevoDetalleReserva;
-import com.sixt.modelo.DetalleReserva;
+import com.rentar.dto.NuevaReserva;
+import com.rentar.dto.NuevoDetalleReserva;
+import com.rentar.modelo.DetalleReserva;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
-import com.sixt.excepcion.ConflictoExcepcion;
-import com.sixt.excepcion.DatosInvalidosExcepcion;
-import com.sixt.excepcion.RecursoNoEncontradoExcepcion;
-import com.sixt.modelo.Persona;
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Recurso;
-import com.sixt.modelo.Reserva;
-import com.sixt.modelo.Vehiculo;
-import com.sixt.repositorio.ReservaRepositorio;
-import com.sixt.servicio.precio.CalculadoraPrecio;
+import com.rentar.excepcion.ConflictoExcepcion;
+import com.rentar.excepcion.DatosInvalidosExcepcion;
+import com.rentar.excepcion.RecursoNoEncontradoExcepcion;
+import com.rentar.modelo.MedioPago;
+import com.rentar.modelo.Persona;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Recurso;
+import com.rentar.modelo.Reserva;
+import com.rentar.modelo.Vehiculo;
+import com.rentar.repositorio.ReservaRepositorio;
+import com.rentar.servicio.precio.CalculadoraPrecio;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -30,6 +31,7 @@ public class ReservaServicio {
 
     private final ReservaRepositorio reservaRepositorio;
     private final PersonaServicio personaServicio;
+    private final MedioPagoServicio medioPagoServicio;
     private final VehiculoServicio vehiculoServicio;
     private final OficinaServicio oficinaServicio;
     private final CalculadoraPrecio calculadoraPrecio;
@@ -83,6 +85,14 @@ public class ReservaServicio {
 
         Persona cliente = personaServicio.buscarActiva(datos.clienteId());
         exigirCapacidad(cliente, Accion.ALQUILAR, "cliente");
+        // Licencia vencida antes de devolver el auto: no se puede alquilar
+        if (cliente.getLicenciaVencimiento() != null && cliente.getLicenciaVencimiento().isBefore(fechaHasta)) {
+            throw new ConflictoExcepcion("La licencia de conducir del cliente vence antes de terminar el alquiler");
+        }
+        MedioPago medioPago = null;
+        if (datos.medioPagoId() != null) {
+            medioPago = medioPagoServicio.buscarActivoDe(cliente.getId(), datos.medioPagoId());
+        }
         // Sin vendedor es una reserva online, hecha por el mismo cliente
         Persona vendedor = null;
         if (datos.vendedorId() != null) {
@@ -92,6 +102,7 @@ public class ReservaServicio {
 
         Reserva reserva = new Reserva();
         reserva.setCliente(cliente);
+        reserva.setMedioPago(medioPago);
         reserva.setVendedor(vendedor);
         detalles.forEach(reserva::agregarDetalle);
         reserva.setOficinaOrigen(oficinaServicio.buscarActiva(datos.oficinaOrigenId()));

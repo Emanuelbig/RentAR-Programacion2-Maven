@@ -1,4 +1,4 @@
-package com.sixt.excepcion;
+package com.rentar.excepcion;
 
 import java.util.stream.Collectors;
 import org.slf4j.Logger;

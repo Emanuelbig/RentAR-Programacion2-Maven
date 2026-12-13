@@ -1,8 +1,8 @@
-package com.sixt.controlador;
+package com.rentar.controlador;
 
-import com.sixt.dto.DatosVehiculo;
-import com.sixt.modelo.Vehiculo;
-import com.sixt.servicio.VehiculoServicio;
+import com.rentar.dto.DatosVehiculo;
+import com.rentar.modelo.Vehiculo;
+import com.rentar.servicio.VehiculoServicio;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.List;

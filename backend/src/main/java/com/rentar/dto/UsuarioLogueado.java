@@ -1,6 +1,6 @@
-package com.sixt.dto;
+package com.rentar.dto;
 
-import com.sixt.modelo.Persona;
+import com.rentar.modelo.Persona;
 import java.util.Set;
 
 // Lo que el frontend necesita saber de quien inicio sesion (nunca la contraseña).

@@ -1,4 +1,4 @@
-package com.sixt.seguridad.modelo;
+package com.rentar.seguridad.modelo;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.CollectionTable;

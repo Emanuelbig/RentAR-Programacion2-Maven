@@ -1,4 +1,4 @@
-package com.sixt.frontend;
+package com.rentar.frontend;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;

@@ -33,7 +33,25 @@
                                 </select>
                             </div>
                         </c:if>
-                        <button type="submit" class="sx-btn">Confirmar reserva</button>
+                        <%-- El cliente paga con una de sus tarjetas; sin tarjetas no puede confirmar --%>
+                        <c:if test="${not elegirCliente}">
+                            <c:choose>
+                                <c:when test="${empty mediosPago}">
+                                    <span class="sx-texto-gris">Agregá una tarjeta en <a href="${ctx}/mi-cuenta">Mi cuenta</a> para reservar</span>
+                                </c:when>
+                                <c:otherwise>
+                                    <div class="sx-campo sx-campo-angosto">
+                                        <label for="medioPagoId" class="sx-label">Pagás con</label>
+                                        <select id="medioPagoId" name="medioPagoId" class="sx-select" required>
+                                            <c:forEach var="medio" items="${mediosPago}">
+                                                <option value="${medio.id}"><c:out value="${medio.banco} ${medio.red} •••• ${medio.ultimos4}"/></option>
+                                            </c:forEach>
+                                        </select>
+                                    </div>
+                                </c:otherwise>
+                            </c:choose>
+                        </c:if>
+                        <button type="submit" class="sx-btn" ${not elegirCliente and empty mediosPago ? 'disabled' : ''}>Confirmar reserva</button>
                     </div>
 
                     <h2 class="sx-h3">Elegí uno o más autos</h2>

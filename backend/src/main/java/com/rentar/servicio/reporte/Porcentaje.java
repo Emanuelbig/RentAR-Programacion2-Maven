@@ -1,4 +1,4 @@
-package com.sixt.servicio.reporte;
+package com.rentar.servicio.reporte;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

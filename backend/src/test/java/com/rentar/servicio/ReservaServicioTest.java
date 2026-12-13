@@ -1,4 +1,4 @@
-package com.sixt.servicio;
+package com.rentar.servicio;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -9,24 +9,24 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.sixt.dto.NuevaReserva;
-import com.sixt.dto.NuevoDetalleReserva;
-import com.sixt.modelo.DetalleReserva;
+import com.rentar.dto.NuevaReserva;
+import com.rentar.dto.NuevoDetalleReserva;
+import com.rentar.modelo.DetalleReserva;
 import java.util.List;
-import com.sixt.excepcion.ConflictoExcepcion;
-import com.sixt.excepcion.DatosInvalidosExcepcion;
-import com.sixt.excepcion.RecursoNoEncontradoExcepcion;
-import com.sixt.modelo.Oficina;
-import com.sixt.modelo.Persona;
-import com.sixt.modelo.Reserva;
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Permiso;
-import com.sixt.seguridad.modelo.Recurso;
-import com.sixt.seguridad.modelo.Rol;
-import com.sixt.seguridad.modelo.Usuario;
-import com.sixt.modelo.Vehiculo;
-import com.sixt.repositorio.ReservaRepositorio;
-import com.sixt.servicio.precio.CalculadoraPrecio;
+import com.rentar.excepcion.ConflictoExcepcion;
+import com.rentar.excepcion.DatosInvalidosExcepcion;
+import com.rentar.excepcion.RecursoNoEncontradoExcepcion;
+import com.rentar.modelo.Oficina;
+import com.rentar.modelo.Persona;
+import com.rentar.modelo.Reserva;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Permiso;
+import com.rentar.seguridad.modelo.Recurso;
+import com.rentar.seguridad.modelo.Rol;
+import com.rentar.seguridad.modelo.Usuario;
+import com.rentar.modelo.Vehiculo;
+import com.rentar.repositorio.ReservaRepositorio;
+import com.rentar.servicio.precio.CalculadoraPrecio;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Set;
@@ -46,6 +46,7 @@ class ReservaServicioTest {
 
     @Mock private ReservaRepositorio reservaRepositorio;
     @Mock private PersonaServicio personaServicio;
+    @Mock private MedioPagoServicio medioPagoServicio;
     @Mock private VehiculoServicio vehiculoServicio;
     @Mock private OficinaServicio oficinaServicio;
     @Mock private CalculadoraPrecio calculadoraPrecio;
@@ -55,7 +56,7 @@ class ReservaServicioTest {
 
     private final Vehiculo auto = vehiculo(1L, "APG023");
     private final Persona cliente = persona(3L, "Ema", Accion.ALQUILAR);
-    private final Persona vendedor = persona(2L, "Pepe", Accion.VENDER);
+    private final Persona vendedor = persona(2L, "Diego", Accion.VENDER);
 
     @Test
     void creaLaReservaConElPrecioQueDaLaCalculadora() {
@@ -103,7 +104,7 @@ class ReservaServicioTest {
         when(calculadoraPrecio.calcular(auto, DESDE, HASTA)).thenReturn(BigDecimal.TEN);
         when(personaServicio.buscarActiva(2L)).thenReturn(vendedor);
 
-        // Pepe (VENDEDOR) como cliente
+        // Diego (VENDEDOR) como cliente
         assertThatThrownBy(() -> reservaServicio.crear(pedido(DESDE, HASTA, 2L, 2L)))
                 .isInstanceOf(DatosInvalidosExcepcion.class)
                 .hasMessageContaining("ALQUILAR");
@@ -164,7 +165,7 @@ class ReservaServicioTest {
         when(calculadoraPrecio.calcular(segundo, DESDE, HASTA)).thenReturn(new BigDecimal("54000"));
         when(reservaRepositorio.save(any())).thenAnswer(i -> i.getArgument(0));
         Reserva reserva = reservaServicio.crear(new NuevaReserva(3L, 2L, 1L, 2L, DESDE, HASTA,
-                List.of(new NuevoDetalleReserva(1L, 20), new NuevoDetalleReserva(2L, 35))));
+                List.of(new NuevoDetalleReserva(1L, 20), new NuevoDetalleReserva(2L, 35)), null));
         assertThat(reserva.getPrecioTotal()).isEqualByComparingTo("84000");
         assertThat(reserva.getDetalles()).hasSize(2).allSatisfy(d -> assertThat(d.getReserva()).isSameAs(reserva));
         assertThat(reserva.getDetalles()).extracting(DetalleReserva::getLitrosNafta).containsExactly(20, 35);
@@ -174,7 +175,7 @@ class ReservaServicioTest {
 
     @Test
     void rechazaReservaSinVehiculos() {
-        assertThatThrownBy(() -> reservaServicio.crear(new NuevaReserva(3L, 2L, 1L, 2L, DESDE, HASTA, List.of())))
+        assertThatThrownBy(() -> reservaServicio.crear(new NuevaReserva(3L, 2L, 1L, 2L, DESDE, HASTA, List.of(), null)))
                 .isInstanceOf(DatosInvalidosExcepcion.class);
         verify(reservaRepositorio, never()).save(any());
     }
@@ -184,7 +185,7 @@ class ReservaServicioTest {
         when(vehiculoServicio.buscarActivo(1L)).thenReturn(auto);
         when(calculadoraPrecio.calcular(auto, DESDE, HASTA)).thenReturn(BigDecimal.TEN);
         assertThatThrownBy(() -> reservaServicio.crear(new NuevaReserva(3L, 2L, 1L, 2L, DESDE, HASTA,
-                List.of(new NuevoDetalleReserva(1L, 20), new NuevoDetalleReserva(1L, 30)))))
+                List.of(new NuevoDetalleReserva(1L, 20), new NuevoDetalleReserva(1L, 30)), null)))
                 .isInstanceOf(DatosInvalidosExcepcion.class).hasMessageContaining("repetirse");
         verify(reservaRepositorio, never()).save(any());
     }
@@ -199,7 +200,7 @@ class ReservaServicioTest {
         lenient().doThrow(new ConflictoExcepcion("El vehiculo AE123CD no esta disponible"))
                 .when(ubicacionDeFlota).exigirDisponible(segundo, DESDE, HASTA, 1L, 2L);
         assertThatThrownBy(() -> reservaServicio.crear(new NuevaReserva(3L, 2L, 1L, 2L, DESDE, HASTA,
-                List.of(new NuevoDetalleReserva(1L, 20), new NuevoDetalleReserva(2L, 30)))))
+                List.of(new NuevoDetalleReserva(1L, 20), new NuevoDetalleReserva(2L, 30)), null)))
                 .isInstanceOf(ConflictoExcepcion.class);
         verify(reservaRepositorio, never()).save(any());
     }
@@ -207,7 +208,7 @@ class ReservaServicioTest {
     @Test
     void rechazaCombustibleNegativo() {
         assertThatThrownBy(() -> reservaServicio.crear(new NuevaReserva(3L, 2L, 1L, 2L, DESDE, HASTA,
-                List.of(new NuevoDetalleReserva(1L, -1)))))
+                List.of(new NuevoDetalleReserva(1L, -1)), null)))
                 .isInstanceOf(DatosInvalidosExcepcion.class);
     }
 
@@ -264,7 +265,7 @@ class ReservaServicioTest {
 
     private static NuevaReserva pedido(LocalDate desde, LocalDate hasta, Long clienteId, Long vendedorId) {
         return new NuevaReserva(clienteId, vendedorId, 1L, 2L, desde, hasta,
-                List.of(new NuevoDetalleReserva(1L, 20)));
+                List.of(new NuevoDetalleReserva(1L, 20)), null);
     }
 
     private static Vehiculo vehiculo(Long id, String patente) {

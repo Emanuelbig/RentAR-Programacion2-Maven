@@ -1,4 +1,4 @@
-package com.sixt.seguridad.modelo;
+package com.rentar.seguridad.modelo;
 
 import java.util.Collections;
 import java.util.EnumSet;

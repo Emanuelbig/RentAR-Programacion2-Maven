@@ -3,10 +3,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com</groupId>
-    <artifactId>sixt-frontend</artifactId>
+    <artifactId>rentar-frontend</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>war</packaging>
-    <name>Sixt Frontend</name>
+    <name>RentAR Frontend</name>
     <description>TP Programacion 2 - Frontend JSP que consume la API del backend - Grupo H</description>
 
     <properties>
@@ -65,7 +65,7 @@
     </dependencies>
 
     <build>
-        <finalName>sixt-frontend</finalName>
+        <finalName>rentar-frontend</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

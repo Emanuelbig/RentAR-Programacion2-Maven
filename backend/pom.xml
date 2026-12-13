@@ -9,14 +9,14 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com</groupId>
-    <artifactId>sixt</artifactId>
+    <artifactId>rentar</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>Sixt</name>
+    <name>RentAR</name>
     <description>TP Programacion 2 - Gestion de reservas de autos - Grupo H</description>
     <properties>
         <java.version>21</java.version>
         <lombok.version>1.18.46</lombok.version>
-        <start-class>com.sixt.SixtApplication</start-class>
+        <start-class>com.rentar.RentarApplication</start-class>
     </properties>
     <dependencies>
         <dependency>

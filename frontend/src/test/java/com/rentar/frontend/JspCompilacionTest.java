@@ -1,4 +1,4 @@
-package com.sixt.frontend;
+package com.rentar.frontend;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

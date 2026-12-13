@@ -1,7 +1,7 @@
-package com.sixt.frontend.controlador;
+package com.rentar.frontend.controlador;
 
 import jakarta.servlet.FilterChain;
-import com.sixt.frontend.ClienteBackend;
+import com.rentar.frontend.ClienteBackend;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpFilter;
@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 // Controla el acceso a cada pantalla:
@@ -59,7 +60,22 @@ public class FiltroLogin extends HttpFilter {
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "No tenés permiso para entrar a esta pantalla");
             return;
         }
+        cargarModulos(request, usuario, ruta);
         chain.doFilter(request, response);
+    }
+
+    // Modulos del usuario para las cards del inicio y, si la pantalla es de un modulo,
+    // el anterior y el siguiente del carrusel (da la vuelta: despues del ultimo viene el primero)
+    private static void cargarModulos(HttpServletRequest request, Map<?, ?> usuario, String ruta) {
+        List<Modulo> modulos = Modulo.de(usuario);
+        request.setAttribute("modulos", modulos);
+        int posicion = Modulo.posicion(modulos, ruta);
+        if (posicion >= 0 && modulos.size() > 1) {
+            int cantidad = modulos.size();
+            request.setAttribute("moduloActual", modulos.get(posicion));
+            request.setAttribute("moduloAnterior", modulos.get((posicion - 1 + cantidad) % cantidad));
+            request.setAttribute("moduloSiguiente", modulos.get((posicion + 1) % cantidad));
+        }
     }
 
     // no-store: el navegador no guarda la pagina (ni en el historial de atras/adelante),

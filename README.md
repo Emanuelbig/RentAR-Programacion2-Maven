@@ -40,7 +40,7 @@ navegador → frontend (Servlet) → HTTP/JSON + JWT → backend (RestController
 
 ## Paquetes del backend
 
-Todo vive en `backend/src/main/java/com/sixt/`:
+Todo vive en `backend/src/main/java/com/rentar/`:
 
 | Paquete | Qué tiene |
 |---|---|
@@ -65,17 +65,17 @@ docker compose up -d --build
 
 | Contenedor | Qué es | Dirección |
 |---|---|---|
-| `sixt-frontend` | Las pantallas | http://localhost:8081 |
-| `sixt-backend` | La API | http://localhost:8000/api/... |
-| `sixt-mysql` | La base de datos | `localhost:3307` |
-| `sixt-phpmyadmin` | Ver la base desde el navegador | http://localhost:8080 |
+| `rentar-frontend` | Las pantallas | http://localhost:8081 |
+| `rentar-backend` | La API | http://localhost:8000/api/... |
+| `rentar-mysql` | La base de datos | `localhost:3307` |
+| `rentar-phpmyadmin` | Ver la base desde el navegador | http://localhost:8080 |
 
 Para apagar todo: `docker compose down`
 
 > MySQL usa el puerto **3307** hacia afuera porque el 3306 suele estar ocupado
 > por un MySQL instalado en la compu. Adentro de Docker sigue siendo 3306.
 
-La clave que firma los JWT se toma de la variable `SIXT_JWT_SECRETO` (mínimo 32
+La clave que firma los JWT se toma de la variable `RENTAR_JWT_SECRETO` (mínimo 32
 caracteres). Si no se define, Docker usa una de desarrollo. Cambiarla invalida
 todas las sesiones abiertas.
 
@@ -88,9 +88,9 @@ calculan desde el día de arranque, así los reportes del año siempre tienen da
 
 | Email | Contraseña | Rol | Qué ve |
 |---|---|---|---|
-| `sysadmin@sixt.com.ar` | `sysadmin123` | SYSADMIN | Todo, incluida la administración de roles |
-| `admin@sixt.com.ar` | `admin123` | ADMIN | Oficinas, vehículos, catálogo, personas, reservas, reportes; roles solo lectura |
-| `pepe@sixt.com.ar`, `lucia@sixt.com.ar` | `vendedor123` | VENDEDOR | Reservas y clientes; vehículos y oficinas solo lectura |
+| `sysadmin@rentar.com.ar` | `sysadmin123` | SYSADMIN | Todo, incluida la administración de roles |
+| `admin@rentar.com.ar` | `admin123` | ADMIN | Oficinas, vehículos, catálogo, personas, reservas, reportes; roles solo lectura |
+| `diego@rentar.com.ar`, `lucia@rentar.com.ar` | `vendedor123` | VENDEDOR | Reservas y clientes; vehículos y oficinas solo lectura |
 | `ema@gmail.com`, `martin@gmail.com`, `sofia@gmail.com`, `juan@gmail.com` | `cliente123` | CLIENTE | Reservar y Mis reservas |
 
 ### Flota de ejemplo
@@ -167,7 +167,7 @@ Cada rol ve solo las pantallas de sus permisos. Si entra a una sin permiso,
 | Pantalla | Permiso | Qué hace |
 |---|---|---|
 | Login | - | Email y contraseña |
-| Inicio | Estar logueado | Contadores de oficinas, vehículos, personas y reservas activas |
+| Inicio | Estar logueado | Una card por cada módulo que el rol puede usar (con contadores); el header ya no tiene menú |
 | Oficinas | `OFICINA:VER` | Tabla, alta, edición y baja |
 | Vehículos | `VEHICULO:VER` | Tabla, alta, edición y baja |
 | Catálogo (Modelos / Tipos y precios) | `VEHICULO:VER` | Modelos por marca y tipo; precio por día de cada tipo |
@@ -245,6 +245,11 @@ Pantallas que cambiaron de estructura (además del estilo):
 - **Reportes**: las canceladas no se facturan (se cuentan aparte), una reserva se
   factura completa en el período en que empieza, y la ocupación cuenta los días
   alquilados que caen dentro del período.
+- **Medios de pago (simulados)**: el cliente guarda tarjetas de distintos bancos,
+  pero solo los últimos 4 dígitos (como hacen los sistemas reales). Al reservar
+  online elige con cuál paga y la reserva guarda ese medio.
+- **Licencia de conducir**: si vence antes de terminar el alquiler, la reserva se
+  rechaza (409).
 
 ## API del backend
 
@@ -258,6 +263,10 @@ Entre paréntesis, el permiso que pide cada una.
 | POST | `/api/logout` | Invalida todos los tokens del usuario |
 | PATCH | `/api/cuenta/contrasenia` | Cambia la contraseña propia (`contraseniaActual`, `contraseniaNueva`) |
 | GET | `/api/resumen` | Contadores para el inicio (solo lo activo) |
+| GET | `/api/mi-cuenta` | Datos propios, con la licencia (`RESERVA:ALQUILAR`) |
+| PUT | `/api/mi-cuenta/licencia` | Actualiza número y vencimiento de la licencia (`RESERVA:ALQUILAR`) |
+| GET / POST | `/api/mi-cuenta/medios-pago` | Listar / agregar tarjetas propias (`RESERVA:ALQUILAR`) |
+| DELETE | `/api/mi-cuenta/medios-pago/{id}` | Quitar una tarjeta propia (baja lógica, `RESERVA:ALQUILAR`) |
 | GET / POST | `/api/oficinas` | Listar activas / crear (`OFICINA:VER` o `RESERVA:ALQUILAR` / `OFICINA:CREAR`) |
 | PUT / DELETE | `/api/oficinas/{id}` | Editar / dar de baja (`OFICINA:EDITAR` / `OFICINA:ELIMINAR`) |
 | GET / POST | `/api/vehiculos` | Listar activos / crear (`VEHICULO:VER` / `VEHICULO:CREAR`) |
@@ -327,7 +336,7 @@ mvn test
 | `AutenticacionServicioTest` | Login con BCrypt real, contraseña incorrecta, usuario dado de baja |
 | `PermisosTest` | La cascada de acciones y los permisos efectivos |
 | `ArquitecturaTest` | Que `seguridad` no dependa del resto de la aplicación (ArchUnit) |
-| `SixtApplicationTests`, `CargaDatosInicialesTest` | Que la aplicación arranque, cree las tablas y cargue los datos |
+| `RentarApplicationTests`, `CargaDatosInicialesTest` | Que la aplicación arranque, cree las tablas y cargue los datos |
 | `ClientesApiTest`, `RolesApiTest`, `ReportesApiTest`, `ReservasPorOficinaApiTest`, `RecorridoDeUsuariosTest` | La API completa, con token, sobre H2 en memoria |
 | `DetalleReservaPersistenciaTest`, `MigracionDetalleReservaTest`, `MigracionPermisosTest` | Persistencia de los detalles y scripts de migración |
 | `PermisosDePantallaTest` (frontend) | Qué permiso pide cada pantalla |
@@ -342,7 +351,7 @@ Los tests del backend usan H2 en memoria: no hace falta tener MySQL levantado.
   permisos (`persona.puede(Recurso.RESERVA, Accion.VENDER)`), nunca por el nombre del rol.
 - **Recurso nuevo** (ej. mantenimientos): se agrega un valor al enum `Recurso`
   con sus acciones, una línea `porRecurso(...)` en `ReglasDeAcceso`, las entradas
-  de sus pantallas en `PermisosDePantalla` y el link en `header.jspf`.
+  de sus pantallas en `PermisosDePantalla` y la card en `inicio.jsp`.
 - **Otra forma de cobrar** (descuentos, temporada...): se crea una clase que
   implemente `CalculadoraPrecio` y se marca con `@Primary`. `ReservaServicio`
   depende de la interfaz, así que no cambia.

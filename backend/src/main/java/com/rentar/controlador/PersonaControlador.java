@@ -1,9 +1,9 @@
-package com.sixt.controlador;
+package com.rentar.controlador;
 
-import com.sixt.dto.DatosPersona;
-import com.sixt.dto.NuevaPersona;
-import com.sixt.modelo.Persona;
-import com.sixt.servicio.PersonaServicio;
+import com.rentar.dto.DatosPersona;
+import com.rentar.dto.NuevaPersona;
+import com.rentar.modelo.Persona;
+import com.rentar.servicio.PersonaServicio;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;

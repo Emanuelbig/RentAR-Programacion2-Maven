@@ -1,6 +1,6 @@
-package com.sixt.controlador;
+package com.rentar.controlador;
 
-import com.sixt.servicio.ResumenServicio;
+import com.rentar.servicio.ResumenServicio;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

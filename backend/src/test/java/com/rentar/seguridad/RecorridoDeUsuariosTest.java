@@ -1,4 +1,4 @@
-package com.sixt.seguridad;
+package com.rentar.seguridad;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -26,9 +26,9 @@ import tools.jackson.databind.ObjectMapper;
 class RecorridoDeUsuariosTest {
 
     private static final Map<String, String> CLAVES = Map.of(
-            "sysadmin@sixt.com.ar", "sysadmin123",
-            "admin@sixt.com.ar", "admin123",
-            "pepe@sixt.com.ar", "vendedor123",
+            "sysadmin@rentar.com.ar", "sysadmin123",
+            "admin@rentar.com.ar", "admin123",
+            "diego@rentar.com.ar", "vendedor123",
             "ema@gmail.com", "cliente123");
 
     // Un token por usuario para todo el test (el login con BCrypt es lento)
@@ -68,38 +68,38 @@ class RecorridoDeUsuariosTest {
     @ParameterizedTest(name = "{0} {1} {2} -> {3}")
     @CsvSource({
             // Sysadmin: administra todo, incluidos los roles
-            "sysadmin@sixt.com.ar, GET,    /api/roles,      200",
-            "sysadmin@sixt.com.ar, GET,    /api/permisos,   200",
-            "sysadmin@sixt.com.ar, GET,    /api/personas,   200",
-            "sysadmin@sixt.com.ar, GET,    /api/reservas,   200",
-            "sysadmin@sixt.com.ar, GET,    /api/tipos,      200",
+            "sysadmin@rentar.com.ar, GET,    /api/roles,      200",
+            "sysadmin@rentar.com.ar, GET,    /api/permisos,   200",
+            "sysadmin@rentar.com.ar, GET,    /api/personas,   200",
+            "sysadmin@rentar.com.ar, GET,    /api/reservas,   200",
+            "sysadmin@rentar.com.ar, GET,    /api/tipos,      200",
             // Admin: administra la plataforma, ve los roles pero no los cambia
-            "admin@sixt.com.ar,    GET,    /api/oficinas,   200",
-            "admin@sixt.com.ar,    GET,    /api/vehiculos,  200",
-            "admin@sixt.com.ar,    GET,    /api/modelos,    200",
-            "admin@sixt.com.ar,    GET,    /api/personas,   200",
-            "admin@sixt.com.ar,    GET,    /api/reservas,   200",
-            "admin@sixt.com.ar,    GET,    /api/roles,      200",
-            "admin@sixt.com.ar,    GET,    /api/permisos,   200",
-            "admin@sixt.com.ar,    POST,   /api/roles,      403",
-            "admin@sixt.com.ar,    PUT,    /api/roles/1,    403",
-            "admin@sixt.com.ar,    DELETE, /api/roles/1,    403",
-            "admin@sixt.com.ar,    GET,    /api/reportes,          200",
+            "admin@rentar.com.ar,    GET,    /api/oficinas,   200",
+            "admin@rentar.com.ar,    GET,    /api/vehiculos,  200",
+            "admin@rentar.com.ar,    GET,    /api/modelos,    200",
+            "admin@rentar.com.ar,    GET,    /api/personas,   200",
+            "admin@rentar.com.ar,    GET,    /api/reservas,   200",
+            "admin@rentar.com.ar,    GET,    /api/roles,      200",
+            "admin@rentar.com.ar,    GET,    /api/permisos,   200",
+            "admin@rentar.com.ar,    POST,   /api/roles,      403",
+            "admin@rentar.com.ar,    PUT,    /api/roles/1,    403",
+            "admin@rentar.com.ar,    DELETE, /api/roles/1,    403",
+            "admin@rentar.com.ar,    GET,    /api/reportes,          200",
             // Vendedor: reservas y clientes; ve vehiculos, catalogo y oficinas
-            "pepe@sixt.com.ar,     GET,    /api/reservas,   200",
-            "pepe@sixt.com.ar,     GET,    /api/personas,   200",
-            "pepe@sixt.com.ar,     GET,    /api/vehiculos,  200",
-            "pepe@sixt.com.ar,     GET,    /api/modelos,    200",
-            "pepe@sixt.com.ar,     GET,    /api/oficinas,   200",
-            "pepe@sixt.com.ar,     DELETE, /api/personas/1, 403",
-            "pepe@sixt.com.ar,     GET,    /api/roles,      403",
-            "pepe@sixt.com.ar,     POST,   /api/vehiculos,  403",
-            "pepe@sixt.com.ar,     PUT,    /api/modelos/1,  403",
-            "pepe@sixt.com.ar,     POST,   /api/oficinas,   403",
-            "pepe@sixt.com.ar,     DELETE, /api/reservas/1, 403",
-            "pepe@sixt.com.ar,     DELETE, /api/oficinas/1, 403",
-            "pepe@sixt.com.ar,     DELETE, /api/modelos/1,  403",
-            "pepe@sixt.com.ar,     GET,    /api/reportes,          403",
+            "diego@rentar.com.ar,     GET,    /api/reservas,   200",
+            "diego@rentar.com.ar,     GET,    /api/personas,   200",
+            "diego@rentar.com.ar,     GET,    /api/vehiculos,  200",
+            "diego@rentar.com.ar,     GET,    /api/modelos,    200",
+            "diego@rentar.com.ar,     GET,    /api/oficinas,   200",
+            "diego@rentar.com.ar,     DELETE, /api/personas/1, 403",
+            "diego@rentar.com.ar,     GET,    /api/roles,      403",
+            "diego@rentar.com.ar,     POST,   /api/vehiculos,  403",
+            "diego@rentar.com.ar,     PUT,    /api/modelos/1,  403",
+            "diego@rentar.com.ar,     POST,   /api/oficinas,   403",
+            "diego@rentar.com.ar,     DELETE, /api/reservas/1, 403",
+            "diego@rentar.com.ar,     DELETE, /api/oficinas/1, 403",
+            "diego@rentar.com.ar,     DELETE, /api/modelos/1,  403",
+            "diego@rentar.com.ar,     GET,    /api/reportes,          403",
             // Cliente: solo el buscador, sus reservas y su cuenta
             "ema@gmail.com,        GET,    /api/oficinas,   200",
             "ema@gmail.com,        GET,    /api/sesion,     200",
@@ -112,7 +112,7 @@ class RecorridoDeUsuariosTest {
             "ema@gmail.com,        POST,   /api/oficinas,   403",
             "ema@gmail.com,        POST,   /api/reservas/1/devolver, 403",
             "ema@gmail.com,        GET,    /api/reportes,          403",
-            "sysadmin@sixt.com.ar, GET,    /api/reportes,          200"
+            "sysadmin@rentar.com.ar, GET,    /api/reportes,          200"
     })
     void cadaUsuarioDePruebaAccedeSoloALoQueLeCorresponde(String email, String metodo, String ruta, int estado)
             throws Exception {
@@ -126,26 +126,26 @@ class RecorridoDeUsuariosTest {
     // Los menus del frontend se arman con estos permisos (ver PermisosDePantalla en el frontend)
     @ParameterizedTest(name = "{0} tiene {1}: {2}")
     @CsvSource({
-            "sysadmin@sixt.com.ar, ROL:ADMINISTRAR,   true",
-            "sysadmin@sixt.com.ar, ROL:ELIMINAR,      true",
-            "sysadmin@sixt.com.ar, RESERVA:VENDER,    false",
-            "admin@sixt.com.ar,    OFICINA:VER,       true",
-            "admin@sixt.com.ar,    VEHICULO:ELIMINAR, true",
-            "admin@sixt.com.ar,    USUARIO:VER,       true",
-            "admin@sixt.com.ar,    ROL:VER,           true",
-            "admin@sixt.com.ar,    ROL:CREAR,         false",
-            "admin@sixt.com.ar,    OFICINA:ELIMINAR,  true",
-            "admin@sixt.com.ar,    REPORTE:VER,       true",
-            "sysadmin@sixt.com.ar, REPORTE:VER,       true",
-            "pepe@sixt.com.ar,     REPORTE:VER,       false",
-            "pepe@sixt.com.ar,     RESERVA:VER,       true",
-            "pepe@sixt.com.ar,     RESERVA:EDITAR,    true",
-            "pepe@sixt.com.ar,     RESERVA:VENDER,    true",
-            "pepe@sixt.com.ar,     CLIENTE:ELIMINAR,  true",
-            "pepe@sixt.com.ar,     VEHICULO:VER,      true",
-            "pepe@sixt.com.ar,     VEHICULO:CREAR,    false",
-            "pepe@sixt.com.ar,     USUARIO:VER,       false",
-            "pepe@sixt.com.ar,     RESERVA:ALQUILAR,  false",
+            "sysadmin@rentar.com.ar, ROL:ADMINISTRAR,   true",
+            "sysadmin@rentar.com.ar, ROL:ELIMINAR,      true",
+            "sysadmin@rentar.com.ar, RESERVA:VENDER,    false",
+            "admin@rentar.com.ar,    OFICINA:VER,       true",
+            "admin@rentar.com.ar,    VEHICULO:ELIMINAR, true",
+            "admin@rentar.com.ar,    USUARIO:VER,       true",
+            "admin@rentar.com.ar,    ROL:VER,           true",
+            "admin@rentar.com.ar,    ROL:CREAR,         false",
+            "admin@rentar.com.ar,    OFICINA:ELIMINAR,  true",
+            "admin@rentar.com.ar,    REPORTE:VER,       true",
+            "sysadmin@rentar.com.ar, REPORTE:VER,       true",
+            "diego@rentar.com.ar,     REPORTE:VER,       false",
+            "diego@rentar.com.ar,     RESERVA:VER,       true",
+            "diego@rentar.com.ar,     RESERVA:EDITAR,    true",
+            "diego@rentar.com.ar,     RESERVA:VENDER,    true",
+            "diego@rentar.com.ar,     CLIENTE:ELIMINAR,  true",
+            "diego@rentar.com.ar,     VEHICULO:VER,      true",
+            "diego@rentar.com.ar,     VEHICULO:CREAR,    false",
+            "diego@rentar.com.ar,     USUARIO:VER,       false",
+            "diego@rentar.com.ar,     RESERVA:ALQUILAR,  false",
             "ema@gmail.com,        RESERVA:ALQUILAR,  true",
             "ema@gmail.com,        RESERVA:VER_PROPIAS, true",
             "ema@gmail.com,        RESERVA:VER,       false",

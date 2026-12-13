@@ -1,8 +1,8 @@
-package com.sixt.controlador;
+package com.rentar.controlador;
 
-import com.sixt.servicio.reporte.Periodo;
-import com.sixt.servicio.reporte.ReporteReservas;
-import com.sixt.servicio.reporte.ReporteServicio;
+import com.rentar.servicio.reporte.Periodo;
+import com.rentar.servicio.reporte.ReporteReservas;
+import com.rentar.servicio.reporte.ReporteServicio;
 import java.time.LocalDate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;

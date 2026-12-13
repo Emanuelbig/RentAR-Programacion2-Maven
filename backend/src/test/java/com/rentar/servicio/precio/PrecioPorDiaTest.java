@@ -1,10 +1,10 @@
-package com.sixt.servicio.precio;
+package com.rentar.servicio.precio;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.sixt.modelo.Modelo;
-import com.sixt.modelo.TipoModelo;
-import com.sixt.modelo.Vehiculo;
+import com.rentar.modelo.Modelo;
+import com.rentar.modelo.TipoModelo;
+import com.rentar.modelo.Vehiculo;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import org.junit.jupiter.api.Test;

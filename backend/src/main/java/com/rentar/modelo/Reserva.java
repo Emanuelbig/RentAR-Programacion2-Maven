@@ -1,4 +1,4 @@
-package com.sixt.modelo;
+package com.rentar.modelo;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.Column;
@@ -77,6 +77,11 @@ public class Reserva {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "oficina_destino_id", nullable = false)
     private Oficina oficinaDestino;
+
+    // Tarjeta con la que pago el cliente. Null en reservas viejas y en las del vendedor
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "medio_pago_id")
+    private MedioPago medioPago;
 
     @PrePersist
     void alCrear() {

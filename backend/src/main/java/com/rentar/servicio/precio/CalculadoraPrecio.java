@@ -1,6 +1,6 @@
-package com.sixt.servicio.precio;
+package com.rentar.servicio.precio;
 
-import com.sixt.modelo.Vehiculo;
+import com.rentar.modelo.Vehiculo;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 

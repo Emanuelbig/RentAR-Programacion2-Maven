@@ -2,7 +2,7 @@
 ' Casos de uso por actor, con la misma numeracion que el documento de evaluacion.
 ' Que puede hacer cada uno lo deciden los permisos de su rol inicial:
 '   Cliente: ALQUILAR | Vendedor: VENDER + ADMINISTRAR_CLIENTES | Administrador: ADMINISTRAR + los del vendedor
-title Sixt - Diagrama de casos de uso
+title RentAR - Diagrama de casos de uso
 
 left to right direction
 skinparam shadowing false
@@ -26,7 +26,7 @@ usuario <|-- cliente
 usuario <|-- vendedor
 vendedor <|-- admin
 
-rectangle "Sistema Sixt" {
+rectangle "Sistema RentAR" {
   package "Comunes" {
     usecase "CU01\nIniciar sesion" as CU01
     usecase "CU02\nConsultar inicio" as CU02

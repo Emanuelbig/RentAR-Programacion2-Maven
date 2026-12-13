@@ -1,14 +1,14 @@
-package com.sixt.servicio;
+package com.rentar.servicio;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
 
-import com.sixt.excepcion.ConflictoExcepcion;
-import com.sixt.modelo.Oficina;
-import com.sixt.modelo.Reserva;
-import com.sixt.modelo.Vehiculo;
-import com.sixt.repositorio.ReservaRepositorio;
+import com.rentar.excepcion.ConflictoExcepcion;
+import com.rentar.modelo.Oficina;
+import com.rentar.modelo.Reserva;
+import com.rentar.modelo.Vehiculo;
+import com.rentar.repositorio.ReservaRepositorio;
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;

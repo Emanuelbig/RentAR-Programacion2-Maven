@@ -1,7 +1,7 @@
 @startuml arquitectura
 ' Arquitectura en capas: dos proyectos (frontend y backend) que se hablan por HTTP + JSON.
 ' Se muestran las clases de cada capa y las dependencias principales (el recorrido de una reserva).
-title Sixt - Arquitectura en capas
+title RentAR - Arquitectura en capas
 
 ' Permite mezclar clases con actor y base de datos en el mismo diagrama
 allowmixing
@@ -107,7 +107,7 @@ package "BACKEND (Spring Boot :8000) - API REST" as back {
   otrosRepositorios ..> entidades
 }
 
-database "MySQL :3306\n(base sixt)" as mysql
+database "MySQL :3306\n(base rentar)" as mysql
 
 actor Navegador
 Navegador --> FiltroLogin : HTTP (HTML)

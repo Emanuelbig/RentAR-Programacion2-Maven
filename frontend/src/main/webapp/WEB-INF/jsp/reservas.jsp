@@ -39,6 +39,7 @@
                                 <c:forEach var="detalle" items="${reserva.detalles}">
                                     <%-- Patente arriba y precio/nafta abajo en gris: asi la columna es angosta --%>
                                     <div class="sx-detalle-auto">
+                                        <span class="sx-negrita"><c:out value="${detalle.vehiculo.modelo.marca} ${detalle.vehiculo.modelo.nombre}"/></span>
                                         <span><span class="sx-negrita"><c:out value="${detalle.patente}"/></span> · <c:out value="${detalle.color}"/></span>
                                         <span class="sx-texto-gris sx-sin-corte">$ <fmt:formatNumber value="${detalle.precioAlquiler}" maxFractionDigits="0"/> · <c:out value="${detalle.litrosNafta}"/> L</span>
                                     </div>

@@ -1,8 +1,8 @@
-package com.sixt.seguridad.controlador;
+package com.rentar.seguridad.controlador;
 
-import com.sixt.seguridad.dto.DatosLogin;
-import com.sixt.seguridad.dto.RespuestaLogin;
-import com.sixt.seguridad.servicio.AutenticacionServicio;
+import com.rentar.seguridad.dto.DatosLogin;
+import com.rentar.seguridad.dto.RespuestaLogin;
+import com.rentar.seguridad.servicio.AutenticacionServicio;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;

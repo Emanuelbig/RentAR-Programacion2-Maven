@@ -1,6 +1,6 @@
-package com.sixt.repositorio;
+package com.rentar.repositorio;
 
-import com.sixt.modelo.Reserva;
+import com.rentar.modelo.Reserva;
 import java.time.LocalDate;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;

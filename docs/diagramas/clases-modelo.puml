@@ -1,7 +1,7 @@
 @startuml clases-modelo
-' Diagrama de clases del modelo (paquete com.sixt.modelo).
+' Diagrama de clases del modelo (paquete com.rentar.modelo).
 ' Cada clase es una @Entity de JPA: se guarda como una tabla en MySQL.
-title Sixt - Diagrama de clases del modelo
+title RentAR - Diagrama de clases del modelo
 
 skinparam classAttributeIconSize 0
 skinparam linetype ortho

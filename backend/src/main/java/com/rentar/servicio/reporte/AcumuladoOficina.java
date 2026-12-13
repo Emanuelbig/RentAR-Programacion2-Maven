@@ -1,6 +1,6 @@
-package com.sixt.servicio.reporte;
+package com.rentar.servicio.reporte;
 
-import com.sixt.modelo.Oficina;
+import com.rentar.modelo.Oficina;
 
 // Fila del reporte por oficina: las reservas son los retiros (lo que se facturo desde ahi)
 // y ademas se cuentan los autos que se devuelven en ella

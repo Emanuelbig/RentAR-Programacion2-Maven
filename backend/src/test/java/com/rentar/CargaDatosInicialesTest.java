@@ -1,15 +1,15 @@
-package com.sixt;
+package com.rentar;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.sixt.modelo.DetalleReserva;
-import com.sixt.modelo.Oficina;
-import com.sixt.modelo.Reserva;
-import com.sixt.repositorio.OficinaRepositorio;
-import com.sixt.repositorio.PersonaRepositorio;
-import com.sixt.repositorio.ReservaRepositorio;
-import com.sixt.repositorio.VehiculoRepositorio;
-import com.sixt.servicio.UbicacionDeFlota;
+import com.rentar.modelo.DetalleReserva;
+import com.rentar.modelo.Oficina;
+import com.rentar.modelo.Reserva;
+import com.rentar.repositorio.OficinaRepositorio;
+import com.rentar.repositorio.PersonaRepositorio;
+import com.rentar.repositorio.ReservaRepositorio;
+import com.rentar.repositorio.VehiculoRepositorio;
+import com.rentar.servicio.UbicacionDeFlota;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;

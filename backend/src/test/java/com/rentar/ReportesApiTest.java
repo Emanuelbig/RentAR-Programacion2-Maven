@@ -1,4 +1,4 @@
-package com.sixt;
+package com.rentar;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -85,10 +85,10 @@ class ReportesApiTest {
 
     @BeforeAll
     void cargarReservasDe2028() throws Exception {
-        admin = login("admin@sixt.com.ar", "admin123");
-        String vendedor = login("pepe@sixt.com.ar", "vendedor123");
+        admin = login("admin@rentar.com.ar", "admin123");
+        String vendedor = login("diego@rentar.com.ar", "vendedor123");
         String cliente = login("ema@gmail.com", "cliente123");
-        long pepe = json.readTree(enviar(vendedor, "GET", "/api/sesion", null).body()).get("id").asLong();
+        long diego = json.readTree(enviar(vendedor, "GET", "/api/sesion", null).body()).get("id").asLong();
         long ema = json.readTree(enviar(cliente, "GET", "/api/sesion", null).body()).get("id").asLong();
         JsonNode oficinas = json.readTree(enviar(admin, "GET", "/api/oficinas", null).body());
         long ofi1 = idDe(oficinas, "zona", "Buenos Aires");
@@ -97,12 +97,12 @@ class ReportesApiTest {
         long peugeot = idDe(vehiculos, "patente", "APG023");
         long hilux = idDe(vehiculos, "patente", "AE123CD");
 
-        // Pepe vende un Polo de Buenos Aires a Córdoba, 3 dias de marzo: $30.000
-        reservar(vendedor, pepe, ema, peugeot, ofi1, ofi2, "2028-03-10", "2028-03-12");
+        // Diego vende un Polo de Buenos Aires a Córdoba, 3 dias de marzo: $30.000
+        reservar(vendedor, diego, ema, peugeot, ofi1, ofi2, "2028-03-10", "2028-03-12");
         // Ema reserva online la Tiguan en Buenos Aires, 2 dias de abril: $36.000
         reservar(cliente, null, ema, hilux, ofi1, ofi1, "2028-04-01", "2028-04-02");
         // Una reserva de mayo que se cancela: no se factura, solo se cuenta
-        long cancelada = reservar(vendedor, pepe, ema, hilux, ofi1, ofi1, "2028-05-01", "2028-05-01");
+        long cancelada = reservar(vendedor, diego, ema, hilux, ofi1, ofi1, "2028-05-01", "2028-05-01");
         assertThat(enviar(vendedor, "POST", "/api/reservas/" + cancelada + "/cancelar", Map.of()).statusCode())
                 .isEqualTo(200);
 
@@ -151,7 +151,7 @@ class ReportesApiTest {
         assertThat(filas.size()).isEqualTo(2);
         assertThat(fila(filas, "Reservas online (sin vendedor)").get("facturado").decimalValue())
                 .isEqualByComparingTo("36000");
-        assertThat(fila(filas, "Pepe Vendedor").get("facturado").decimalValue()).isEqualByComparingTo("30000");
+        assertThat(fila(filas, "Diego Sosa").get("facturado").decimalValue()).isEqualByComparingTo("30000");
     }
 
     @Test

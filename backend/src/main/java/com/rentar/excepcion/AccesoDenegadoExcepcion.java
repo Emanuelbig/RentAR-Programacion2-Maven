@@ -1,4 +1,4 @@
-package com.sixt.excepcion;
+package com.rentar.excepcion;
 
 // Quien hace el pedido no tiene permiso para esta operacion (termina en un 403).
 public class AccesoDenegadoExcepcion extends RuntimeException {

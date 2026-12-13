@@ -1,13 +1,13 @@
-package com.sixt.seguridad.servicio;
+package com.rentar.seguridad.servicio;
 
-import com.sixt.excepcion.AccesoDenegadoExcepcion;
-import com.sixt.excepcion.ConflictoExcepcion;
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Permiso;
-import com.sixt.seguridad.modelo.Recurso;
-import com.sixt.seguridad.modelo.Rol;
-import com.sixt.seguridad.modelo.Usuario;
-import com.sixt.seguridad.repositorio.UsuarioRepositorio;
+import com.rentar.excepcion.AccesoDenegadoExcepcion;
+import com.rentar.excepcion.ConflictoExcepcion;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Permiso;
+import com.rentar.seguridad.modelo.Recurso;
+import com.rentar.seguridad.modelo.Rol;
+import com.rentar.seguridad.modelo.Usuario;
+import com.rentar.seguridad.repositorio.UsuarioRepositorio;
 import java.util.HashSet;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;

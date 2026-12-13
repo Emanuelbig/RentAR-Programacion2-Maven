@@ -1,4 +1,4 @@
-package com.sixt.dto;
+package com.rentar.dto;
 
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotNull;
@@ -29,5 +29,8 @@ public record NuevaReserva(
         LocalDate fechaHasta,
 
         @NotEmpty(message = "La reserva debe incluir al menos un vehiculo")
-        List<@NotNull @Valid NuevoDetalleReserva> detalles) {
+        List<@NotNull @Valid NuevoDetalleReserva> detalles,
+
+        // Opcional: con que tarjeta paga el cliente
+        Long medioPagoId) {
 }

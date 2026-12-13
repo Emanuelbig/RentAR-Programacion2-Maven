@@ -1,8 +1,8 @@
-package com.sixt;
+package com.rentar;
 
-import com.sixt.repositorio.PersonaRepositorio;
-import com.sixt.seguridad.repositorio.RolRepositorio;
-import com.sixt.seguridad.repositorio.UsuarioRepositorio;
+import com.rentar.repositorio.PersonaRepositorio;
+import com.rentar.seguridad.repositorio.RolRepositorio;
+import com.rentar.seguridad.repositorio.UsuarioRepositorio;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -92,20 +92,20 @@ class ClientesApiTest {
 
     @Test
     void elLoginDevuelveTokenYPermisosEfectivosSinLaContrasenia() throws Exception {
-        var respuesta = enviar(null, "POST", "/api/login", Map.of("email", "pepe@sixt.com.ar", "contrasenia", "vendedor123"));
+        var respuesta = enviar(null, "POST", "/api/login", Map.of("email", "diego@rentar.com.ar", "contrasenia", "vendedor123"));
         var cuerpo = json.readTree(respuesta.body());
         assertThat(cuerpo.get("token").asText()).isNotBlank();
         assertThat(cuerpo.get("rol").asText()).isEqualTo("VENDEDOR");
         // RESERVA:ADMINISTRAR incluye por cascada RESERVA:VER y RESERVA:VER_PROPIAS
         assertThat(cuerpo.get("permisos").toString()).contains("RESERVA:VER\"", "RESERVA:VER_PROPIAS", "RESERVA:VENDER");
         assertThat(respuesta.body()).doesNotContain("contrasenia", "$2a$");
-        assertThat(enviar(null, "POST", "/api/login", Map.of("email", "pepe@sixt.com.ar", "contrasenia", "mal")).statusCode())
+        assertThat(enviar(null, "POST", "/api/login", Map.of("email", "diego@rentar.com.ar", "contrasenia", "mal")).statusCode())
                 .isEqualTo(401);
     }
 
     @Test
     void vendedorDaDeAltaClientesSinElegirRolYNoPuedeAsignarOtro() throws Exception {
-        var vendedor = login("pepe@sixt.com.ar", "vendedor123");
+        var vendedor = login("diego@rentar.com.ar", "vendedor123");
         var datos = datos();
         // Sin rol en el pedido: el servidor asigna CLIENTE
         long id = crear(vendedor, "/api/personas", datos);
@@ -123,7 +123,7 @@ class ClientesApiTest {
         assertThat(enviar(vendedor, "PUT", "/api/personas/" + id, aVendedor).statusCode()).isEqualTo(403);
         // En la pantalla de personas el vendedor solo ve clientes
         var lista = json.readTree(enviar(vendedor, "GET", "/api/personas", null).body());
-        assertThat(lista.toString()).contains(email).doesNotContain("admin@sixt.com.ar", "pepe@sixt.com.ar");
+        assertThat(lista.toString()).contains(email).doesNotContain("admin@rentar.com.ar", "diego@rentar.com.ar");
         for (var fila : lista) {
             assertThat(fila.get("rol").get("nombre").asText()).isEqualTo("CLIENTE");
             assertThat(fila.get("rol").get("permisos").size()).isEqualTo(2);
@@ -136,12 +136,12 @@ class ClientesApiTest {
 
     @Test
     void vendedorNoAdministraEmpleadosRolesNiCuentasPrivilegiadas() throws Exception {
-        var vendedor = login("pepe@sixt.com.ar", "vendedor123");
+        var vendedor = login("diego@rentar.com.ar", "vendedor123");
         for (String ruta : new String[] {"/api/roles", "/api/permisos"}) {
             assertThat(enviar(vendedor, "GET", ruta, null).statusCode()).isEqualTo(403);
             assertThat(enviar(vendedor, "POST", ruta, datos()).statusCode()).isEqualTo(403);
         }
-        for (long id : new long[] {id("admin@sixt.com.ar"), id("pepe@sixt.com.ar")}) {
+        for (long id : new long[] {id("admin@rentar.com.ar"), id("diego@rentar.com.ar")}) {
             assertThat(enviar(vendedor, "PUT", "/api/personas/" + id, datos()).statusCode()).isEqualTo(403);
             assertThat(enviar(vendedor, "DELETE", "/api/personas/" + id, null).statusCode()).isEqualTo(403);
         }
@@ -168,13 +168,13 @@ class ClientesApiTest {
 
     @Test
     void administradorConservaGestionGeneralYDeClientes() throws Exception {
-        var admin = login("admin@sixt.com.ar", "admin123");
+        var admin = login("admin@rentar.com.ar", "admin123");
         for (String ruta : new String[] {"/api/personas", "/api/roles", "/api/vehiculos", "/api/oficinas"}) {
             assertThat(enviar(admin, "GET", ruta, null).statusCode()).isEqualTo(200);
         }
         // El admin ve empleados y clientes en la misma pantalla
         var lista = enviar(admin, "GET", "/api/personas", null).body();
-        assertThat(lista).contains("pepe@sixt.com.ar", "ema@gmail.com");
+        assertThat(lista).contains("diego@rentar.com.ar", "ema@gmail.com");
         long id = crear(admin, "/api/personas", datos());
         assertThat(enviar(admin, "DELETE", "/api/personas/" + id, null).statusCode()).isEqualTo(204);
         // ADMIN solo ve los roles, no los cambia
@@ -184,13 +184,13 @@ class ClientesApiTest {
 
     @Test
     void validacionesYBajaConReservasPendientesSiguenVigentes() throws Exception {
-        var vendedor = login("pepe@sixt.com.ar", "vendedor123");
+        var vendedor = login("diego@rentar.com.ar", "vendedor123");
         var datos = datos();
         long id = crear(vendedor, "/api/personas", datos);
         assertThat(enviar(vendedor, "POST", "/api/personas", datos).statusCode()).isEqualTo(409);
         datos.put("direccion", " ");
         assertThat(enviar(vendedor, "PUT", "/api/personas/" + id, datos).statusCode()).isEqualTo(400);
-        long vendedorId = id("pepe@sixt.com.ar");
+        long vendedorId = id("diego@rentar.com.ar");
         var vehiculos = json.readTree(enviar(vendedor, "GET", "/api/vehiculos", null).body());
         var oficinas = json.readTree(enviar(vendedor, "GET", "/api/oficinas", null).body());
         long oficinaId = oficinas.get(0).get("id").asLong();
@@ -224,13 +224,13 @@ class ClientesApiTest {
         long vehiculoId = json.readTree(disponibles.body()).get(0).get("id").asLong();
         var detalles = List.of(Map.of("vehiculoId", vehiculoId, "litrosNafta", 10));
 
-        var paraOtro = new java.util.HashMap<String, Object>(Map.of("clienteId", id("pepe@sixt.com.ar"),
+        var paraOtro = new java.util.HashMap<String, Object>(Map.of("clienteId", id("diego@rentar.com.ar"),
                 "oficinaOrigenId", oficinaId, "oficinaDestinoId", oficinaId,
                 "fechaDesde", desde, "fechaHasta", hasta, "detalles", detalles));
         assertThat(enviar(cliente, "POST", "/api/reservas", paraOtro).statusCode()).isEqualTo(403);
         var conVendedor = new java.util.HashMap<String, Object>(paraOtro);
         conVendedor.put("clienteId", propio);
-        conVendedor.put("vendedorId", id("pepe@sixt.com.ar"));
+        conVendedor.put("vendedorId", id("diego@rentar.com.ar"));
         assertThat(enviar(cliente, "POST", "/api/reservas", conVendedor).statusCode()).isEqualTo(403);
         var online = new java.util.HashMap<String, Object>(paraOtro);
         online.put("clienteId", propio);
@@ -248,8 +248,8 @@ class ClientesApiTest {
 
     @Test
     void elCatalogoDeModelosEsParteDelRecursoVehiculo() throws Exception {
-        var vendedor = login("pepe@sixt.com.ar", "vendedor123");
-        var admin = login("admin@sixt.com.ar", "admin123");
+        var vendedor = login("diego@rentar.com.ar", "vendedor123");
+        var admin = login("admin@rentar.com.ar", "admin123");
         assertThat(enviar(vendedor, "GET", "/api/modelos", null).statusCode()).isEqualTo(200);
         assertThat(enviar(vendedor, "GET", "/api/tipos", null).statusCode()).isEqualTo(200);
         assertThat(enviar(vendedor, "POST", "/api/tipos", Map.of("nombre", "VAN", "precio", 20000)).statusCode()).isEqualTo(403);
@@ -258,7 +258,7 @@ class ClientesApiTest {
 
     @Test
     void logoutInvalidaElTokenYLosTokensSonIndependientes() throws Exception {
-        var vendedor = login("pepe@sixt.com.ar", "vendedor123");
+        var vendedor = login("diego@rentar.com.ar", "vendedor123");
         var cliente = login("ema@gmail.com", "cliente123");
         assertThat(enviar(cliente, "GET", "/api/personas", null).statusCode()).isEqualTo(403);
         assertThat(enviar(vendedor, "GET", "/api/personas", null).statusCode()).isEqualTo(200);
@@ -266,14 +266,14 @@ class ClientesApiTest {
         assertThat(enviar(vendedor, "GET", "/api/personas", null).statusCode()).isEqualTo(401);
         assertThat(enviar(cliente, "GET", "/api/sesion", null).statusCode()).isEqualTo(200);
         // Despues de cerrar sesion puede volver a entrar
-        assertThat(enviar(login("pepe@sixt.com.ar", "vendedor123"), "GET", "/api/personas", null).statusCode()).isEqualTo(200);
+        assertThat(enviar(login("diego@rentar.com.ar", "vendedor123"), "GET", "/api/personas", null).statusCode()).isEqualTo(200);
     }
 
     @Test
     void cadaUnoCambiaSoloSuPropiaContrasenia() throws Exception {
-        var vendedor = login("pepe@sixt.com.ar", "vendedor123");
+        var vendedor = login("diego@rentar.com.ar", "vendedor123");
         // Ya no existe un endpoint para cambiar la contraseña de otro: el id sale siempre del token
-        assertThat(enviar(vendedor, "PATCH", "/api/personas/" + id("admin@sixt.com.ar") + "/contrasenia",
+        assertThat(enviar(vendedor, "PATCH", "/api/personas/" + id("admin@rentar.com.ar") + "/contrasenia",
                 Map.of("contraseniaActual", "admin123", "contraseniaNueva", "cambio123")).statusCode()).isEqualTo(404);
         assertThat(enviar(vendedor, "PATCH", "/api/cuenta/contrasenia",
                 Map.of("contraseniaActual", "incorrecta", "contraseniaNueva", "cambio123")).statusCode()).isEqualTo(400);
@@ -289,8 +289,8 @@ class ClientesApiTest {
 
     @Test
     void revocarPermisoSeAplicaAlTokenExistente() throws Exception {
-        var vendedor = login("pepe@sixt.com.ar", "vendedor123");
-        var sysadmin = login("sysadmin@sixt.com.ar", "sysadmin123");
+        var vendedor = login("diego@rentar.com.ar", "vendedor123");
+        var sysadmin = login("sysadmin@rentar.com.ar", "sysadmin123");
         long rolId = rol("VENDEDOR");
         var original = Map.of("nombre", "VENDEDOR", "permisos", List.of("RESERVA:ADMINISTRAR", "RESERVA:VENDER",
                 "CLIENTE:ADMINISTRAR", "VEHICULO:VER", "OFICINA:VER"));

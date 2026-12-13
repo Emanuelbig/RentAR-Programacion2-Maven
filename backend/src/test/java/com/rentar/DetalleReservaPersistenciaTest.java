@@ -1,13 +1,13 @@
-package com.sixt;
+package com.rentar;
 
-import com.sixt.dto.NuevaReserva;
-import com.sixt.dto.NuevoDetalleReserva;
-import com.sixt.modelo.Reserva;
-import com.sixt.modelo.Vehiculo;
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Recurso;
-import com.sixt.repositorio.*;
-import com.sixt.servicio.ReservaServicio;
+import com.rentar.dto.NuevaReserva;
+import com.rentar.dto.NuevoDetalleReserva;
+import com.rentar.modelo.Reserva;
+import com.rentar.modelo.Vehiculo;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Recurso;
+import com.rentar.repositorio.*;
+import com.rentar.servicio.ReservaServicio;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -44,7 +44,7 @@ class DetalleReservaPersistenciaTest {
         Reserva creada = servicio.crear(new NuevaReserva(cliente.getId(), vendedor.getId(),
                 origen.getId(), destino.getId(), desde, hasta,
                 List.of(new NuevoDetalleReserva(autos.get(0).getId(), 20),
-                        new NuevoDetalleReserva(autos.get(1).getId(), 35))));
+                        new NuevoDetalleReserva(autos.get(1).getId(), 35)), null));
         Long id = creada.getId();
         BigDecimal total = creada.getPrecioTotal();
         em.flush();

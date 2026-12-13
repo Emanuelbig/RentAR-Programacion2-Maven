@@ -1,9 +1,9 @@
-package com.sixt.seguridad.controlador;
+package com.rentar.seguridad.controlador;
 
-import com.sixt.seguridad.dto.DatosRol;
-import com.sixt.seguridad.dto.RecursoInfo;
-import com.sixt.seguridad.modelo.Rol;
-import com.sixt.seguridad.servicio.RolServicio;
+import com.rentar.seguridad.dto.DatosRol;
+import com.rentar.seguridad.dto.RecursoInfo;
+import com.rentar.seguridad.modelo.Rol;
+import com.rentar.seguridad.servicio.RolServicio;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;

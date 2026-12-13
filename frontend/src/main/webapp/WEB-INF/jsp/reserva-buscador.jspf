@@ -18,20 +18,73 @@
                 </c:forEach>
             </select>
         </div>
-        <div class="sx-campo">
-            <label for="fechaDesde" class="sx-label">Desde</label>
-            <%-- Al elegir "Desde", el calendario de "Hasta" no deja elegir un dia anterior
-                 (si ya tenia uno anterior, lo corre al mismo dia) --%>
-            <input id="fechaDesde" name="fechaDesde" type="date" min="${hoy}" value="${fn:escapeXml(param.fechaDesde)}" class="sx-input" required
-                   onchange="var hasta = document.getElementById('fechaHasta'); hasta.min = this.value; if (hasta.value && hasta.value < this.value) { hasta.value = this.value; }">
+        <%-- Las fechas ya vienen cargadas (mañana y 3 dias) y un clic en cualquier parte del campo abre el calendario --%>
+        <div class="sx-campo sx-campo-fecha" onclick="abrirCalendario('fechaDesde')">
+            <label for="fechaDesde" class="sx-label">Retiro</label>
+            <input id="fechaDesde" name="fechaDesde" type="date" min="${hoy}" class="sx-input" required
+                   value="${empty param.fechaDesde ? desdeSugerido : fn:escapeXml(param.fechaDesde)}" onchange="cambioDesde()">
         </div>
-        <div class="sx-campo">
-            <label for="fechaHasta" class="sx-label">Hasta</label>
-            <%-- Al volver de una busqueda, el minimo ya sale del "Desde" elegido --%>
-            <input id="fechaHasta" name="fechaHasta" type="date" min="${empty param.fechaDesde ? hoy : fn:escapeXml(param.fechaDesde)}"
-                   value="${fn:escapeXml(param.fechaHasta)}" class="sx-input" required>
+        <div class="sx-campo sx-campo-fecha" onclick="abrirCalendario('fechaHasta')">
+            <label for="fechaHasta" class="sx-label">Devolución</label>
+            <input id="fechaHasta" name="fechaHasta" type="date" class="sx-input" required
+                   min="${empty param.fechaDesde ? desdeSugerido : fn:escapeXml(param.fechaDesde)}"
+                   value="${empty param.fechaHasta ? hastaSugerido : fn:escapeXml(param.fechaHasta)}" onchange="mostrarDias()">
         </div>
         <%-- Azul solo mientras es la accion principal; cuando ya hay resultados, lo principal es "Confirmar reserva" --%>
         <button type="submit" class="sx-btn ${disponibles == null ? '' : 'sx-btn-claro'}">Buscar</button>
     </div>
+    <%-- Atajos: eligen la devolucion contando dias desde el retiro (3 dias = del 10 al 12, como el precio) --%>
+    <div class="sx-duraciones">
+        <span id="cantidadDias" class="sx-duracion-total"></span>
+        <span class="sx-duracion-texto">Alquilar por:</span>
+        <button type="button" class="sx-chip" onclick="elegirDias(1)">1 día</button>
+        <button type="button" class="sx-chip" onclick="elegirDias(3)">3 días</button>
+        <button type="button" class="sx-chip" onclick="elegirDias(7)">1 semana</button>
+        <button type="button" class="sx-chip" onclick="elegirDias(14)">2 semanas</button>
+    </div>
 </form>
+<script>
+    // Fechas en formato "2026-12-20", como las usa el input date
+    function sumarDias(texto, dias) {
+        var fecha = new Date(texto + 'T12:00:00');
+        fecha.setDate(fecha.getDate() + dias);
+        return fecha.toISOString().slice(0, 10);
+    }
+    function diasEntre(desde, hasta) {
+        return Math.round((new Date(hasta + 'T12:00:00') - new Date(desde + 'T12:00:00')) / 86400000) + 1;
+    }
+    function abrirCalendario(id) {
+        var campo = document.getElementById(id);
+        if (campo.showPicker) { try { campo.showPicker(); } catch (e) { campo.focus(); } } else { campo.focus(); }
+    }
+    // Si cambia el retiro, la devolucion se corre para mantener la misma cantidad de dias
+    function cambioDesde() {
+        var desde = document.getElementById('fechaDesde');
+        var hasta = document.getElementById('fechaHasta');
+        var dias = hasta.dataset.dias ? parseInt(hasta.dataset.dias) : 3;
+        hasta.min = desde.value;
+        hasta.value = sumarDias(desde.value, dias - 1);
+        mostrarDias();
+    }
+    function elegirDias(dias) {
+        var desde = document.getElementById('fechaDesde').value;
+        if (desde) {
+            document.getElementById('fechaHasta').value = sumarDias(desde, dias - 1);
+            mostrarDias();
+        }
+    }
+    // Muestra "3 días de alquiler" y marca el atajo que coincide
+    function mostrarDias() {
+        var desde = document.getElementById('fechaDesde').value;
+        var hasta = document.getElementById('fechaHasta');
+        var texto = document.getElementById('cantidadDias');
+        if (!desde || !hasta.value || hasta.value < desde) { texto.textContent = ''; return; }
+        var dias = diasEntre(desde, hasta.value);
+        hasta.dataset.dias = dias;
+        texto.textContent = dias + (dias == 1 ? ' día' : ' días') + ' de alquiler';
+        document.querySelectorAll('.sx-duraciones .sx-chip').forEach(function (chip) {
+            chip.classList.toggle('sx-chip-activo', chip.getAttribute('onclick') == 'elegirDias(' + dias + ')');
+        });
+    }
+    mostrarDias();
+</script>

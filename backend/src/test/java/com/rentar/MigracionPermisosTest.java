@@ -1,4 +1,4 @@
-package com.sixt;
+package com.rentar;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

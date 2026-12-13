@@ -1,8 +1,8 @@
 @startuml entidad-relacion
-' Diagrama entidad-relacion de la base MySQL "sixt".
+' Diagrama entidad-relacion de la base MySQL "rentar".
 ' Las tablas las crea Hibernate a partir de las entidades (ddl-auto=update).
 ' PK = clave primaria, FK = clave foranea, UK = unica.
-title Sixt - Diagrama entidad-relacion (MySQL)
+title RentAR - Diagrama entidad-relacion (MySQL)
 
 hide circle
 hide empty members

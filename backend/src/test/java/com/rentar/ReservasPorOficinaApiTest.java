@@ -1,4 +1,4 @@
-package com.sixt;
+package com.rentar;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -81,7 +81,7 @@ class ReservasPorOficinaApiTest {
 
     @Test
     void elAutoQuedaEnLaOficinaDeDevolucionParaLasReservasSiguientes() throws Exception {
-        String vendedor = login("pepe@sixt.com.ar", "vendedor123");
+        String vendedor = login("diego@rentar.com.ar", "vendedor123");
         long vendedorId = json.readTree(enviar(vendedor, "GET", "/api/sesion", null).body()).get("id").asLong();
         long clienteId = idDe(json.readTree(enviar(vendedor, "GET", "/api/personas", null).body()), "email", "ema@gmail.com");
         JsonNode oficinas = json.readTree(enviar(vendedor, "GET", "/api/oficinas", null).body());

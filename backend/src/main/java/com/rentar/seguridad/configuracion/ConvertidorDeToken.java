@@ -1,8 +1,8 @@
-package com.sixt.seguridad.configuracion;
+package com.rentar.seguridad.configuracion;
 
-import com.sixt.excepcion.CredencialesInvalidasExcepcion;
-import com.sixt.seguridad.servicio.TokenServicio;
-import com.sixt.seguridad.servicio.UsuarioServicio;
+import com.rentar.excepcion.CredencialesInvalidasExcepcion;
+import com.rentar.seguridad.servicio.TokenServicio;
+import com.rentar.seguridad.servicio.UsuarioServicio;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;

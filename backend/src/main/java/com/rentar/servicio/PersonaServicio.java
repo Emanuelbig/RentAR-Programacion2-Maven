@@ -1,20 +1,21 @@
-package com.sixt.servicio;
+package com.rentar.servicio;
 
-import com.sixt.dto.DatosPersona;
-import com.sixt.dto.NuevaPersona;
-import com.sixt.excepcion.ConflictoExcepcion;
-import com.sixt.excepcion.DatosInvalidosExcepcion;
-import com.sixt.excepcion.RecursoNoEncontradoExcepcion;
-import com.sixt.modelo.Persona;
-import com.sixt.repositorio.PersonaRepositorio;
-import com.sixt.repositorio.ReservaRepositorio;
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Recurso;
-import com.sixt.seguridad.modelo.Rol;
-import com.sixt.seguridad.modelo.Usuario;
-import com.sixt.seguridad.servicio.RolServicio;
-import com.sixt.seguridad.servicio.UsuarioActual;
-import com.sixt.seguridad.servicio.UsuarioServicio;
+import com.rentar.dto.DatosLicencia;
+import com.rentar.dto.DatosPersona;
+import com.rentar.dto.NuevaPersona;
+import com.rentar.excepcion.ConflictoExcepcion;
+import com.rentar.excepcion.DatosInvalidosExcepcion;
+import com.rentar.excepcion.RecursoNoEncontradoExcepcion;
+import com.rentar.modelo.Persona;
+import com.rentar.repositorio.PersonaRepositorio;
+import com.rentar.repositorio.ReservaRepositorio;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Recurso;
+import com.rentar.seguridad.modelo.Rol;
+import com.rentar.seguridad.modelo.Usuario;
+import com.rentar.seguridad.servicio.RolServicio;
+import com.rentar.seguridad.servicio.UsuarioActual;
+import com.rentar.seguridad.servicio.UsuarioServicio;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -104,6 +105,15 @@ public class PersonaServicio {
         }
         usuarioServicio.desactivar(id);
         persona.setFechaBaja(Instant.now());
+    }
+
+    // Cada cliente carga su propia licencia (el id sale del token, lo pone el controlador)
+    @Transactional
+    public Persona actualizarLicencia(Long personaId, DatosLicencia datos) {
+        Persona persona = buscarActiva(personaId);
+        persona.setLicenciaNumero(datos.numero().trim());
+        persona.setLicenciaVencimiento(datos.vencimiento());
+        return personaRepositorio.save(persona);
     }
 
     private Persona guardar(Persona persona, DatosPersona datos) {

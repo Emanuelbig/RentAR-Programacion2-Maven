@@ -1,11 +1,11 @@
 services:
   mysql:
     image: mysql:8.4
-    container_name: sixt-mysql
+    container_name: rentar-mysql
     environment:
-      MYSQL_DATABASE: sixt
-      MYSQL_USER: sixt
-      MYSQL_PASSWORD: sixt123
+      MYSQL_DATABASE: rentar
+      MYSQL_USER: rentar
+      MYSQL_PASSWORD: rentar123
       MYSQL_ROOT_PASSWORD: root123
     ports:
       - "3307:3306"
@@ -20,7 +20,7 @@ services:
 
   phpmyadmin:
     image: phpmyadmin:5.2.2-apache
-    container_name: sixt-phpmyadmin
+    container_name: rentar-phpmyadmin
     depends_on:
       mysql:
         condition: service_healthy
@@ -38,23 +38,23 @@ services:
   backend:
     build:
       context: ./backend
-    container_name: sixt-backend
+    container_name: rentar-backend
     depends_on:
       mysql:
         condition: service_healthy
     environment:
       SERVER_PORT: 8000
       DB_HOST: mysql
-      DB_USERNAME: sixt
-      DB_PASSWORD: sixt123
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sixt?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-      SPRING_DATASOURCE_USERNAME: sixt
-      SPRING_DATASOURCE_PASSWORD: sixt123
+      DB_USERNAME: rentar
+      DB_PASSWORD: rentar123
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/rentar?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: rentar
+      SPRING_DATASOURCE_PASSWORD: rentar123
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.cj.jdbc.Driver
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_SHOW_SQL: "true"
       # Clave para firmar los JWT (minimo 32 caracteres). Cambiarla invalida todas las sesiones.
-      SIXT_JWT_SECRETO: ${SIXT_JWT_SECRETO:-clave-docker-sixt-cambiar-antes-de-entregar}
+      RENTAR_JWT_SECRETO: ${RENTAR_JWT_SECRETO:-clave-docker-rentar-cambiar-antes-de-entregar}
     ports:
       - "8000:8000"
     restart: unless-stopped
@@ -63,7 +63,7 @@ services:
   frontend:
     build:
       context: ./frontend
-    container_name: sixt-frontend
+    container_name: rentar-frontend
     depends_on:
       - backend
     environment:

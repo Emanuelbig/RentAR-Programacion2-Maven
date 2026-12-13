@@ -1,18 +1,18 @@
-package com.sixt;
+package com.rentar;
 
-import com.sixt.modelo.TipoModelo;
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Recurso;
-import com.sixt.seguridad.repositorio.RolRepositorio;
-import com.sixt.dto.NuevaPersona;
-import com.sixt.dto.DatosPersona;
-import com.sixt.dto.UsuarioLogueado;
-import com.sixt.servicio.PersonaServicio;
-import com.sixt.repositorio.PersonaRepositorio;
+import com.rentar.modelo.TipoModelo;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Recurso;
+import com.rentar.seguridad.repositorio.RolRepositorio;
+import com.rentar.dto.NuevaPersona;
+import com.rentar.dto.DatosPersona;
+import com.rentar.dto.UsuarioLogueado;
+import com.rentar.servicio.PersonaServicio;
+import com.rentar.repositorio.PersonaRepositorio;
 import jakarta.persistence.EntityManager;
 import jakarta.validation.Validator;
 import org.springframework.transaction.annotation.Transactional;
-import com.sixt.repositorio.TipoModeloRepositorio;
+import com.rentar.repositorio.TipoModeloRepositorio;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,13 +22,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(properties = {
-	"spring.datasource.url=jdbc:h2:mem:sixt-test;DB_CLOSE_DELAY=-1",
+	"spring.datasource.url=jdbc:h2:mem:rentar-test;DB_CLOSE_DELAY=-1",
 	"spring.datasource.driver-class-name=org.h2.Driver",
 	"spring.datasource.username=sa",
 	"spring.datasource.password=",
 	"spring.jpa.database-platform=org.hibernate.dialect.H2Dialect"
 })
-class SixtApplicationTests {
+class RentarApplicationTests {
 
 	@Autowired
 	private JdbcTemplate jdbcTemplate;

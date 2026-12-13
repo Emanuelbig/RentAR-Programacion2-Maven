@@ -1,22 +1,22 @@
-package com.sixt.seguridad.configuracion;
+package com.rentar.seguridad.configuracion;
 
-import static com.sixt.seguridad.modelo.Accion.ALQUILAR;
-import static com.sixt.seguridad.modelo.Accion.CREAR;
-import static com.sixt.seguridad.modelo.Accion.EDITAR;
-import static com.sixt.seguridad.modelo.Accion.ELIMINAR;
-import static com.sixt.seguridad.modelo.Accion.VER;
-import static com.sixt.seguridad.modelo.Accion.VER_PROPIAS;
-import static com.sixt.seguridad.modelo.Recurso.CLIENTE;
-import static com.sixt.seguridad.modelo.Recurso.OFICINA;
-import static com.sixt.seguridad.modelo.Recurso.REPORTE;
-import static com.sixt.seguridad.modelo.Recurso.RESERVA;
-import static com.sixt.seguridad.modelo.Recurso.ROL;
-import static com.sixt.seguridad.modelo.Recurso.USUARIO;
-import static com.sixt.seguridad.modelo.Recurso.VEHICULO;
+import static com.rentar.seguridad.modelo.Accion.ALQUILAR;
+import static com.rentar.seguridad.modelo.Accion.CREAR;
+import static com.rentar.seguridad.modelo.Accion.EDITAR;
+import static com.rentar.seguridad.modelo.Accion.ELIMINAR;
+import static com.rentar.seguridad.modelo.Accion.VER;
+import static com.rentar.seguridad.modelo.Accion.VER_PROPIAS;
+import static com.rentar.seguridad.modelo.Recurso.CLIENTE;
+import static com.rentar.seguridad.modelo.Recurso.OFICINA;
+import static com.rentar.seguridad.modelo.Recurso.REPORTE;
+import static com.rentar.seguridad.modelo.Recurso.RESERVA;
+import static com.rentar.seguridad.modelo.Recurso.ROL;
+import static com.rentar.seguridad.modelo.Recurso.USUARIO;
+import static com.rentar.seguridad.modelo.Recurso.VEHICULO;
 
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Permiso;
-import com.sixt.seguridad.modelo.Recurso;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Permiso;
+import com.rentar.seguridad.modelo.Recurso;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.http.HttpMethod;
@@ -55,6 +55,9 @@ class ReglasDeAcceso implements Customizer<
         // ReservaControlador decide cual de las dos es
         reglas.requestMatchers(HttpMethod.POST, "/api/reservas")
                 .hasAnyAuthority(permiso(RESERVA, CREAR), permiso(RESERVA, ALQUILAR));
+
+        // Mi cuenta (licencia y tarjetas): solo quien puede alquilar, o sea el cliente
+        reglas.requestMatchers("/api/mi-cuenta", "/api/mi-cuenta/**").hasAuthority(permiso(RESERVA, ALQUILAR));
 
         porRecurso(reglas, "/api/oficinas", OFICINA);
         porRecurso(reglas, "/api/vehiculos", VEHICULO);

@@ -1,6 +1,6 @@
-package com.sixt.repositorio;
+package com.rentar.repositorio;
 
-import com.sixt.modelo.Oficina;
+import com.rentar.modelo.Oficina;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 

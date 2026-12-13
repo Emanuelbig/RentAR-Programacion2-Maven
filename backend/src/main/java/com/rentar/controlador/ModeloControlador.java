@@ -1,10 +1,10 @@
-package com.sixt.controlador;
+package com.rentar.controlador;
 
-import com.sixt.dto.DatosModelo;
-import com.sixt.dto.DatosTipoModelo;
-import com.sixt.modelo.Modelo;
-import com.sixt.modelo.TipoModelo;
-import com.sixt.servicio.ModeloServicio;
+import com.rentar.dto.DatosModelo;
+import com.rentar.dto.DatosTipoModelo;
+import com.rentar.modelo.Modelo;
+import com.rentar.modelo.TipoModelo;
+import com.rentar.servicio.ModeloServicio;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;

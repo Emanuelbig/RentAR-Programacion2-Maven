@@ -1,7 +1,7 @@
-package com.sixt.seguridad.dto;
+package com.rentar.seguridad.dto;
 
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Recurso;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Recurso;
 import java.util.ArrayList;
 import java.util.List;
 

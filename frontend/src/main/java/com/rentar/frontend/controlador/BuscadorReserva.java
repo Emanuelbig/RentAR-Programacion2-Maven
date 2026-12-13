@@ -1,6 +1,6 @@
-package com.sixt.frontend.controlador;
+package com.rentar.frontend.controlador;
 
-import com.sixt.frontend.ClienteBackend;
+import com.rentar.frontend.ClienteBackend;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDate;
@@ -23,6 +23,9 @@ final class BuscadorReserva {
     static void cargar(HttpServletRequest request) throws ServletException {
         request.setAttribute("oficinas", ClienteBackend.getLista(request, "/api/oficinas"));
         request.setAttribute("hoy", LocalDate.now().toString());
+        // Fechas que aparecen ya cargadas la primera vez: retiro mañana, 3 dias de alquiler
+        request.setAttribute("desdeSugerido", LocalDate.now().plusDays(1).toString());
+        request.setAttribute("hastaSugerido", LocalDate.now().plusDays(3).toString());
 
         String desde = request.getParameter("fechaDesde");
         String hasta = request.getParameter("fechaHasta");

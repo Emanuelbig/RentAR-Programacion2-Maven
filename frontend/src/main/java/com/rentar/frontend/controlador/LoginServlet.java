@@ -1,6 +1,6 @@
-package com.sixt.frontend.controlador;
+package com.rentar.frontend.controlador;
 
-import com.sixt.frontend.ClienteBackend;
+import com.rentar.frontend.ClienteBackend;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

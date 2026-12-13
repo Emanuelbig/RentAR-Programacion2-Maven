@@ -1,9 +1,9 @@
-package com.sixt.servicio.reporte;
+package com.rentar.servicio.reporte;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.sixt.excepcion.DatosInvalidosExcepcion;
+import com.rentar.excepcion.DatosInvalidosExcepcion;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import org.junit.jupiter.api.Test;

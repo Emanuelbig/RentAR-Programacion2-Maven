@@ -1,13 +1,13 @@
-package com.sixt.seguridad.modelo;
+package com.rentar.seguridad.modelo;
 
-import static com.sixt.seguridad.modelo.Accion.ADMINISTRAR;
-import static com.sixt.seguridad.modelo.Accion.ALQUILAR;
-import static com.sixt.seguridad.modelo.Accion.CREAR;
-import static com.sixt.seguridad.modelo.Accion.EDITAR;
-import static com.sixt.seguridad.modelo.Accion.ELIMINAR;
-import static com.sixt.seguridad.modelo.Accion.VENDER;
-import static com.sixt.seguridad.modelo.Accion.VER;
-import static com.sixt.seguridad.modelo.Accion.VER_PROPIAS;
+import static com.rentar.seguridad.modelo.Accion.ADMINISTRAR;
+import static com.rentar.seguridad.modelo.Accion.ALQUILAR;
+import static com.rentar.seguridad.modelo.Accion.CREAR;
+import static com.rentar.seguridad.modelo.Accion.EDITAR;
+import static com.rentar.seguridad.modelo.Accion.ELIMINAR;
+import static com.rentar.seguridad.modelo.Accion.VENDER;
+import static com.rentar.seguridad.modelo.Accion.VER;
+import static com.rentar.seguridad.modelo.Accion.VER_PROPIAS;
 
 import java.util.EnumSet;
 import java.util.Set;

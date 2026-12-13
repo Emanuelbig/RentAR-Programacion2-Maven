@@ -1,6 +1,6 @@
-package com.sixt.seguridad.repositorio;
+package com.rentar.seguridad.repositorio;
 
-import com.sixt.seguridad.modelo.Usuario;
+import com.rentar.seguridad.modelo.Usuario;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;

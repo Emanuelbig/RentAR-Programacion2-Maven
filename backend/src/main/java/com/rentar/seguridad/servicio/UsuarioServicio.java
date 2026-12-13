@@ -1,13 +1,13 @@
-package com.sixt.seguridad.servicio;
+package com.rentar.seguridad.servicio;
 
-import com.sixt.excepcion.ConflictoExcepcion;
-import com.sixt.excepcion.CredencialesInvalidasExcepcion;
-import com.sixt.excepcion.DatosInvalidosExcepcion;
-import com.sixt.excepcion.RecursoNoEncontradoExcepcion;
-import com.sixt.seguridad.dto.CambioContrasenia;
-import com.sixt.seguridad.modelo.Rol;
-import com.sixt.seguridad.modelo.Usuario;
-import com.sixt.seguridad.repositorio.UsuarioRepositorio;
+import com.rentar.excepcion.ConflictoExcepcion;
+import com.rentar.excepcion.CredencialesInvalidasExcepcion;
+import com.rentar.excepcion.DatosInvalidosExcepcion;
+import com.rentar.excepcion.RecursoNoEncontradoExcepcion;
+import com.rentar.seguridad.dto.CambioContrasenia;
+import com.rentar.seguridad.modelo.Rol;
+import com.rentar.seguridad.modelo.Usuario;
+import com.rentar.seguridad.repositorio.UsuarioRepositorio;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;

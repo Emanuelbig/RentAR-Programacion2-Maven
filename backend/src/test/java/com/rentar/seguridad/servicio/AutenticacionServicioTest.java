@@ -1,4 +1,4 @@
-package com.sixt.seguridad.servicio;
+package com.rentar.seguridad.servicio;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -6,15 +6,15 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import com.sixt.excepcion.CredencialesInvalidasExcepcion;
-import com.sixt.seguridad.dto.DatosLogin;
-import com.sixt.seguridad.dto.RespuestaLogin;
-import com.sixt.seguridad.modelo.Accion;
-import com.sixt.seguridad.modelo.Permiso;
-import com.sixt.seguridad.modelo.Recurso;
-import com.sixt.seguridad.modelo.Rol;
-import com.sixt.seguridad.modelo.Usuario;
-import com.sixt.seguridad.repositorio.UsuarioRepositorio;
+import com.rentar.excepcion.CredencialesInvalidasExcepcion;
+import com.rentar.seguridad.dto.DatosLogin;
+import com.rentar.seguridad.dto.RespuestaLogin;
+import com.rentar.seguridad.modelo.Accion;
+import com.rentar.seguridad.modelo.Permiso;
+import com.rentar.seguridad.modelo.Recurso;
+import com.rentar.seguridad.modelo.Rol;
+import com.rentar.seguridad.modelo.Usuario;
+import com.rentar.seguridad.repositorio.UsuarioRepositorio;
 import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;

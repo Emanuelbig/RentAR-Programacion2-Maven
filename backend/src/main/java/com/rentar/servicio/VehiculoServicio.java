@@ -1,13 +1,13 @@
-package com.sixt.servicio;
+package com.rentar.servicio;
 
-import com.sixt.dto.DatosVehiculo;
-import com.sixt.excepcion.ConflictoExcepcion;
-import com.sixt.excepcion.DatosInvalidosExcepcion;
-import com.sixt.excepcion.RecursoNoEncontradoExcepcion;
-import com.sixt.modelo.Vehiculo;
-import com.sixt.repositorio.ModeloRepositorio;
-import com.sixt.repositorio.ReservaRepositorio;
-import com.sixt.repositorio.VehiculoRepositorio;
+import com.rentar.dto.DatosVehiculo;
+import com.rentar.excepcion.ConflictoExcepcion;
+import com.rentar.excepcion.DatosInvalidosExcepcion;
+import com.rentar.excepcion.RecursoNoEncontradoExcepcion;
+import com.rentar.modelo.Vehiculo;
+import com.rentar.repositorio.ModeloRepositorio;
+import com.rentar.repositorio.ReservaRepositorio;
+import com.rentar.repositorio.VehiculoRepositorio;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Year;

@@ -1,4 +1,4 @@
-package com.sixt.frontend.controlador;
+package com.rentar.frontend.controlador;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

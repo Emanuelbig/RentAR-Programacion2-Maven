@@ -1,4 +1,4 @@
-package com.sixt.dto;
+package com.rentar.dto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

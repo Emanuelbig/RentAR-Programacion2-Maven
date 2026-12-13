@@ -1,6 +1,6 @@
-package com.sixt.servicio.reporte;
+package com.rentar.servicio.reporte;
 
-import com.sixt.modelo.Vehiculo;
+import com.rentar.modelo.Vehiculo;
 
 // Fila del reporte por vehiculo: ademas de lo comun, el modelo y que parte del periodo estuvo alquilado
 public class AcumuladoVehiculo extends Acumulado {

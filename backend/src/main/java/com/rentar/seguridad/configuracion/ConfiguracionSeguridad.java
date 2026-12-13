@@ -1,7 +1,7 @@
-package com.sixt.seguridad.configuracion;
+package com.rentar.seguridad.configuracion;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
-import com.sixt.seguridad.servicio.UsuarioServicio;
+import com.rentar.seguridad.servicio.UsuarioServicio;
 import java.nio.charset.StandardCharsets;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -42,10 +42,10 @@ public class ConfiguracionSeguridad {
 
     // HS256 necesita una clave de al menos 256 bits (32 bytes)
     @Bean
-    public SecretKey claveJwt(@Value("${sixt.jwt.secreto}") String secreto) {
+    public SecretKey claveJwt(@Value("${rentar.jwt.secreto}") String secreto) {
         byte[] bytes = secreto.getBytes(StandardCharsets.UTF_8);
         if (bytes.length < 32) {
-            throw new IllegalStateException("sixt.jwt.secreto tiene que tener al menos 32 caracteres");
+            throw new IllegalStateException("rentar.jwt.secreto tiene que tener al menos 32 caracteres");
         }
         return new SecretKeySpec(bytes, "HmacSHA256");
     }

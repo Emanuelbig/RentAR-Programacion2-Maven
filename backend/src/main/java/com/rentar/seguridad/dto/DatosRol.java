@@ -1,4 +1,4 @@
-package com.sixt.seguridad.dto;
+package com.rentar.seguridad.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;

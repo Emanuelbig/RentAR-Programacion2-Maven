@@ -1,6 +1,6 @@
-package com.sixt.seguridad.servicio;
+package com.rentar.seguridad.servicio;
 
-import com.sixt.seguridad.modelo.Usuario;
+import com.rentar.seguridad.modelo.Usuario;
 import java.time.Duration;
 import java.time.Instant;
 import org.springframework.beans.factory.annotation.Value;
@@ -22,7 +22,7 @@ public class TokenServicio {
     private final JwtEncoder codificador;
     private final Duration duracion;
 
-    public TokenServicio(JwtEncoder codificador, @Value("${sixt.jwt.duracion:8h}") Duration duracion) {
+    public TokenServicio(JwtEncoder codificador, @Value("${rentar.jwt.duracion:8h}") Duration duracion) {
         this.codificador = codificador;
         this.duracion = duracion;
     }
@@ -30,7 +30,7 @@ public class TokenServicio {
     public String emitir(Usuario usuario) {
         Instant ahora = Instant.now();
         JwtClaimsSet datos = JwtClaimsSet.builder()
-                .issuer("sixt")
+                .issuer("rentar")
                 .issuedAt(ahora)
                 .expiresAt(ahora.plus(duracion))
                 .subject(usuario.getId().toString())

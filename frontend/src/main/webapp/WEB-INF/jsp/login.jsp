@@ -49,6 +49,19 @@
         </div>
     </div>
 
+    <%-- Los tres pasos van primero y en banda azul marino para que se destaquen --%>
+    <section class="sx-pasos-banda">
+        <div class="sx-contenedor">
+            <span class="sx-sobretitulo">Así de fácil</span>
+            <h2 class="sx-h2">Reservar lleva tres pasos</h2>
+            <div class="sx-pasos">
+                <div class="sx-paso"><span class="sx-paso-numero">1</span><h3 class="sx-h3">Buscá</h3><p>Elegí la oficina de retiro, la de devolución y las fechas.</p></div>
+                <div class="sx-paso"><span class="sx-paso-numero">2</span><h3 class="sx-h3">Elegí</h3><p>Uno o más autos libres y con cuántos litros de nafta salen.</p></div>
+                <div class="sx-paso"><span class="sx-paso-numero">3</span><h3 class="sx-h3">Manejá</h3><p>Seguí y cancelá tu reserva desde "Mis reservas".</p></div>
+            </div>
+        </div>
+    </section>
+
     <main class="sx-contenedor sx-principal">
 
         <%-- Vidriera de la flota: fotos fijas por categoria (los precios reales se ven al buscar) --%>
@@ -75,13 +88,6 @@
                 <div class="sx-chips-auto"><span class="sx-chip-dato">5 asientos</span><span class="sx-chip-dato">Manual</span><span class="sx-chip-dato">A/A</span></div>
                 <div class="sx-categoria-pie"><span>✓ Cancelación sin cargo</span><span>✓ Devolución en otra oficina</span></div>
             </article>
-        </div>
-
-        <h2 class="sx-h2 sx-titulo-seccion">Reservar lleva tres pasos</h2>
-        <div class="sx-pasos">
-            <div class="sx-paso"><span class="sx-paso-numero">1</span><h3 class="sx-h3">Buscá</h3><p class="sx-texto-gris">Elegí la oficina de retiro, la de devolución y las fechas.</p></div>
-            <div class="sx-paso"><span class="sx-paso-numero">2</span><h3 class="sx-h3">Elegí</h3><p class="sx-texto-gris">Uno o más autos libres y con cuántos litros de nafta salen.</p></div>
-            <div class="sx-paso"><span class="sx-paso-numero">3</span><h3 class="sx-h3">Manejá</h3><p class="sx-texto-gris">Seguí y cancelá tu reserva desde "Mis reservas".</p></div>
         </div>
 
 <%@include file="footer.jspf" %>

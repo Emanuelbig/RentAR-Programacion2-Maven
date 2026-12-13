@@ -1,24 +1,28 @@
-package com.sixt.configuracion;
+package com.rentar.configuracion;
 
-import com.sixt.modelo.DetalleReserva;
-import com.sixt.modelo.Modelo;
-import com.sixt.modelo.Oficina;
-import com.sixt.modelo.Persona;
-import com.sixt.modelo.Reserva;
-import com.sixt.modelo.TipoModelo;
-import com.sixt.modelo.Vehiculo;
-import com.sixt.repositorio.ModeloRepositorio;
-import com.sixt.repositorio.OficinaRepositorio;
-import com.sixt.repositorio.PersonaRepositorio;
-import com.sixt.repositorio.ReservaRepositorio;
-import com.sixt.repositorio.TipoModeloRepositorio;
-import com.sixt.repositorio.VehiculoRepositorio;
-import com.sixt.seguridad.servicio.RolServicio;
-import com.sixt.seguridad.servicio.UsuarioServicio;
-import com.sixt.servicio.precio.CalculadoraPrecio;
+import com.rentar.modelo.DetalleReserva;
+import com.rentar.modelo.MedioPago;
+import com.rentar.modelo.Modelo;
+import com.rentar.modelo.Oficina;
+import com.rentar.modelo.Persona;
+import com.rentar.modelo.Reserva;
+import com.rentar.modelo.TipoModelo;
+import com.rentar.modelo.Vehiculo;
+import com.rentar.repositorio.MedioPagoRepositorio;
+import com.rentar.repositorio.ModeloRepositorio;
+import com.rentar.repositorio.OficinaRepositorio;
+import com.rentar.repositorio.PersonaRepositorio;
+import com.rentar.repositorio.ReservaRepositorio;
+import com.rentar.repositorio.TipoModeloRepositorio;
+import com.rentar.repositorio.VehiculoRepositorio;
+import com.rentar.seguridad.servicio.RolServicio;
+import com.rentar.seguridad.servicio.UsuarioServicio;
+import com.rentar.servicio.precio.CalculadoraPrecio;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
@@ -27,10 +31,10 @@ import org.springframework.stereotype.Component;
 // Carga datos de ejemplo la primera vez (si la base esta vacia). Corre despues de CargaRolesIniciales.
 //
 // Usuarios de prueba:
-//   sysadmin@sixt.com.ar / sysadmin123   (SYSADMIN)
-//   admin@sixt.com.ar    / admin123      (ADMIN)
-//   pepe@sixt.com.ar     / vendedor123   (VENDEDOR)
-//   lucia@sixt.com.ar    / vendedor123   (VENDEDOR)
+//   sysadmin@rentar.com.ar / sysadmin123   (SYSADMIN)
+//   admin@rentar.com.ar    / admin123      (ADMIN)
+//   diego@rentar.com.ar    / vendedor123   (VENDEDOR)
+//   lucia@rentar.com.ar    / vendedor123   (VENDEDOR)
 //   ema@gmail.com, martin@gmail.com, sofia@gmail.com, juan@gmail.com / cliente123 (CLIENTE)
 //
 // Las fechas de las reservas se calculan desde el dia en que se levanta la aplicacion,
@@ -48,12 +52,16 @@ public class CargaDatosIniciales implements CommandLineRunner {
     private final RolServicio rolServicio;
     private final UsuarioServicio usuarioServicio;
     private final PersonaRepositorio personaRepositorio;
+    private final MedioPagoRepositorio medioPagoRepositorio;
     private final OficinaRepositorio oficinaRepositorio;
     private final TipoModeloRepositorio tipoModeloRepositorio;
     private final ModeloRepositorio modeloRepositorio;
     private final VehiculoRepositorio vehiculoRepositorio;
     private final ReservaRepositorio reservaRepositorio;
     private final CalculadoraPrecio calculadoraPrecio;
+
+    // Primera tarjeta de cada cliente: la usan sus reservas online de ejemplo
+    private final Map<Long, MedioPago> primeraTarjeta = new HashMap<>();
 
     @Override
     public void run(String... args) {
@@ -62,14 +70,23 @@ public class CargaDatosIniciales implements CommandLineRunner {
         }
 
         // Personas: empleados y clientes
-        persona(2, "Sysadmin inicial", "sysadmin@sixt.com.ar", "1100000001", "Av. Corrientes 1000, CABA", "sysadmin123", "SYSADMIN");
-        persona(1, "Administrador inicial", "admin@sixt.com.ar", "1100000000", "Av. Corrientes 1000, CABA", "admin123", "ADMIN");
-        Persona pepe = persona(30111222, "Pepe Vendedor", "pepe@sixt.com.ar", "1133445566", "Av. Rivadavia 2000, CABA", "vendedor123", "VENDEDOR");
-        Persona lucia = persona(31444555, "Lucía Fernández", "lucia@sixt.com.ar", "3514556677", "Bv. San Juan 450, Córdoba", "vendedor123", "VENDEDOR");
+        persona(2, "Sysadmin inicial", "sysadmin@rentar.com.ar", "1100000001", "Av. Corrientes 1000, CABA", "sysadmin123", "SYSADMIN");
+        persona(1, "Administrador inicial", "admin@rentar.com.ar", "1100000000", "Av. Corrientes 1000, CABA", "admin123", "ADMIN");
+        Persona diego = persona(30111222, "Diego Sosa", "diego@rentar.com.ar", "1133445566", "Av. Rivadavia 2000, CABA", "vendedor123", "VENDEDOR");
+        Persona lucia = persona(31444555, "Lucía Fernández", "lucia@rentar.com.ar", "3514556677", "Bv. San Juan 450, Córdoba", "vendedor123", "VENDEDOR");
         Persona ema = persona(38258469, "Ema Morano", "ema@gmail.com", "1133168094", "Av. Acoyte 300, CABA", "cliente123", "CLIENTE");
         Persona martin = persona(35777888, "Martín Gómez", "martin@gmail.com", "3415667788", "Bv. Oroño 1200, Rosario", "cliente123", "CLIENTE");
         Persona sofia = persona(40123456, "Sofía Ruiz", "sofia@gmail.com", "2614223344", "Av. San Martín 800, Mendoza", "cliente123", "CLIENTE");
         Persona juan = persona(33999000, "Juan Pérez", "juan@gmail.com", "1145678901", "Av. Cabildo 2500, CABA", "cliente123", "CLIENTE");
+
+        // Licencias de conducir (Juan no tiene) y tarjetas simuladas
+        licencia(ema, "B-38258469", LocalDate.of(2029, 5, 1));
+        licencia(martin, "B-35777888", LocalDate.of(2028, 9, 15));
+        licencia(sofia, "B-40123456", LocalDate.of(2027, 3, 10));
+        tarjeta(ema, "Galicia", "VISA", "CREDITO", "4821", "12/28");
+        tarjeta(ema, "Santander", "MASTERCARD", "DEBITO", "1093", "05/27");
+        tarjeta(martin, "BBVA", "VISA", "CREDITO", "7744", "08/28");
+        tarjeta(sofia, "Macro", "MASTERCARD", "DEBITO", "3310", "11/27");
 
         // Oficinas en ciudades de Argentina. La primera es donde arranca la flota original
         Oficina buenosAires = oficina("Buenos Aires", "Av. Corrientes 1200, CABA");
@@ -105,12 +122,12 @@ public class CargaDatosIniciales implements CommandLineRunner {
         vehiculo("AK333UV", "blanco", 2024, leaf, buenosAires);
 
         // Reservas ya devueltas (historial para los reportes)
-        reserva(sofia, pepe, buenosAires, buenosAires, -150, -148, Estado.DEVUELTA, poloAzul, tiguanAzul);
+        reserva(sofia, diego, buenosAires, buenosAires, -150, -148, Estado.DEVUELTA, poloAzul, tiguanAzul);
         reserva(martin, lucia, cordoba, rosario, -120, -116, Estado.DEVUELTA, clioRojo);
         reserva(martin, null, rosario, rosario, -90, -85, Estado.DEVUELTA, dusterBlanca);
         reserva(ema, lucia, rosario, cordoba, -60, -57, Estado.DEVUELTA, clioRojo);
-        reserva(ema, pepe, buenosAires, buenosAires, -45, -43, Estado.DEVUELTA, poloAzul);
-        reserva(juan, pepe, mendoza, cordoba, -30, -26, Estado.DEVUELTA, sentraGris);
+        reserva(ema, diego, buenosAires, buenosAires, -45, -43, Estado.DEVUELTA, poloAzul);
+        reserva(juan, diego, mendoza, cordoba, -30, -26, Estado.DEVUELTA, sentraGris);
         reserva(sofia, lucia, cordoba, cordoba, -10, -8, Estado.DEVUELTA, corollaBlanco);
         reserva(juan, null, buenosAires, buenosAires, -5, -3, Estado.DEVUELTA, tiguanAzul);
 
@@ -132,6 +149,24 @@ public class CargaDatosIniciales implements CommandLineRunner {
         p.setTelefono(telefono);
         p.setDireccion(direccion);
         return personaRepositorio.save(p);
+    }
+
+    private void licencia(Persona persona, String numero, LocalDate vencimiento) {
+        persona.setLicenciaNumero(numero);
+        persona.setLicenciaVencimiento(vencimiento);
+        personaRepositorio.save(persona);
+    }
+
+    private void tarjeta(Persona persona, String banco, String red, String tipo, String ultimos4, String vencimiento) {
+        MedioPago m = new MedioPago();
+        m.setPersona(persona);
+        m.setBanco(banco);
+        m.setRed(red);
+        m.setTipo(tipo);
+        m.setTitular(persona.getNombre().toUpperCase());
+        m.setUltimos4(ultimos4);
+        m.setVencimiento(vencimiento);
+        primeraTarjeta.putIfAbsent(persona.getId(), medioPagoRepositorio.save(m));
     }
 
     private Oficina oficina(String zona, String direccion) {
@@ -179,6 +214,10 @@ public class CargaDatosIniciales implements CommandLineRunner {
         Reserva reserva = new Reserva();
         reserva.setCliente(cliente);
         reserva.setVendedor(vendedor);
+        // Las online pagan con la primera tarjeta del cliente (si tiene)
+        if (vendedor == null) {
+            reserva.setMedioPago(primeraTarjeta.get(cliente.getId()));
+        }
         reserva.setOficinaOrigen(origen);
         reserva.setOficinaDestino(destino);
         reserva.setFechaDesde(desde);

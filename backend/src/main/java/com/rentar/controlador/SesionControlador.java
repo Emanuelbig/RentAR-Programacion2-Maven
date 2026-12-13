@@ -1,8 +1,8 @@
-package com.sixt.controlador;
+package com.rentar.controlador;
 
-import com.sixt.dto.UsuarioLogueado;
-import com.sixt.seguridad.servicio.UsuarioActual;
-import com.sixt.servicio.PersonaServicio;
+import com.rentar.dto.UsuarioLogueado;
+import com.rentar.seguridad.servicio.UsuarioActual;
+import com.rentar.servicio.PersonaServicio;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;

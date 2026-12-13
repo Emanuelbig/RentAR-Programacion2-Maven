@@ -1,4 +1,4 @@
-package com.sixt.frontend.controlador;
+package com.rentar.frontend.controlador;
 
 import java.util.Map;
 

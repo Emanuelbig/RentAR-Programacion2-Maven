@@ -19,5 +19,5 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
     <%-- Unico archivo de estilos del sistema (sin frameworks) --%>
-    <link href="${ctx}/css/rentar.css?v=4" rel="stylesheet">
+    <link href="${ctx}/css/rentar.css?v=12" rel="stylesheet">
 </head>

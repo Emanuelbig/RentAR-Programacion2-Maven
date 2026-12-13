@@ -1,8 +1,8 @@
-package com.sixt.controlador;
+package com.rentar.controlador;
 
-import com.sixt.dto.DatosOficina;
-import com.sixt.modelo.Oficina;
-import com.sixt.servicio.OficinaServicio;
+import com.rentar.dto.DatosOficina;
+import com.rentar.modelo.Oficina;
+import com.rentar.servicio.OficinaServicio;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
