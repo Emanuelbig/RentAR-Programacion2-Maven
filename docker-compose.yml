@@ -1,3 +1,6 @@
+# Nombre fijo del proyecto: asi la base (volumen rentar_mysql_data) no cambia si se renombra la carpeta
+name: rentar
+
 services:
   mysql:
     image: mysql:8.4

@@ -127,7 +127,7 @@ class RolesApiTest {
         assertThat(enviar(sysadmin, "PUT", "/api/roles/" + rol("SYSADMIN"), cambio).statusCode()).isEqualTo(403);
         assertThat(enviar(sysadmin, "DELETE", "/api/roles/" + rol("SYSADMIN"), null).statusCode()).isEqualTo(403);
         assertThat(enviar(sysadmin, "DELETE", "/api/personas/" + propio, null).statusCode()).isEqualTo(403);
-        var datos = Map.of("dni", 2, "nombre", "Sysadmin inicial", "direccion", "Av. Corrientes 1000",
+        var datos = Map.of("dni", 2, "nombre", "Nicolás Herrera", "direccion", "Av. Corrientes 1000",
                 "email", "sysadmin@rentar.com.ar", "telefono", "1100000001", "rolId", rol("ADMIN"));
         assertThat(enviar(sysadmin, "PUT", "/api/personas/" + propio, datos).statusCode()).isEqualTo(403);
     }

@@ -2,6 +2,60 @@
 
         <h1 class="sx-h2">Roles</h1>
 
+        <div class="sx-abm">
+
+        <%-- Matriz recurso x accion. Se marca solo lo que se elige: por ejemplo, con
+             ADMINISTRAR no hace falta marcar VER, el backend lo incluye solo. --%>
+        <c:if test="${(empty editando and puedeCrear) or (not empty editando and puedeEditar)}">
+            <%-- Mismo formato que las otras pantallas: el formulario se abre con el boton
+                 (y ya abierto cuando se esta editando) --%>
+            <details class="sx-desplegable" id="formulario" ${empty editando ? '' : 'open'}>
+                <summary class="sx-btn">${empty editando ? '+ Nuevo rol' : 'Editar rol'}</summary>
+                <div class="sx-panel sx-panel-ancho">
+                <form action="${ctx}/roles" method="POST">
+                    <input type="hidden" name="id" value="${editando.id}">
+                    <div class="sx-campo">
+                        <label for="nombre" class="sx-label">Nombre</label>
+                        <input id="nombre" name="nombre" value="${fn:escapeXml(editando.nombre)}" class="sx-input"
+                               placeholder="AUDITOR" required>
+                    </div>
+                    <table class="sx-tabla">
+                        <thead>
+                            <tr><th>Recurso</th><th>Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                            <c:forEach var="recurso" items="${catalogo}">
+                                <tr>
+                                    <td class="sx-negrita"><c:out value="${recurso.descripcion}"/></td>
+                                    <td class="sx-permisos-acciones">
+                                        <c:forEach var="accion" items="${recurso.acciones}">
+                                            <label class="sx-check">
+                                                <input type="checkbox" name="permisos" value="${accion.codigo}"
+                                                       ${not empty editando and editando.permisos.contains(accion.codigo) ? 'checked' : ''}>
+                                                <span title="${fn:escapeXml(accion.descripcion)}">
+                                                    <strong>${accion.accion}</strong>
+                                                    <c:if test="${not empty accion.incluye}">
+                                                        <span class="sx-chico">(incluye<c:forEach var="incluida" items="${accion.incluye}"> ${incluida}</c:forEach>)</span>
+                                                    </c:if>
+                                                </span>
+                                            </label>
+                                        </c:forEach>
+                                    </td>
+                                </tr>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                    <p class="sx-chico sx-texto-gris">Solo podés otorgar permisos que vos mismo tenés, y no podés modificar tu propio rol.</p>
+                    <button type="submit" class="sx-btn sx-btn-ancho">Guardar</button>
+                    <c:if test="${not empty editando}">
+                        <a href="${ctx}/roles" class="sx-btn sx-btn-claro sx-btn-ancho">Cancelar</a>
+                    </c:if>
+                </form>
+                </div>
+            </details>
+        </c:if>
+
+
         <div class="sx-tabla-caja">
             <table class="sx-tabla">
                 <thead>
@@ -46,51 +100,6 @@
             </table>
         </div>
 
-        <%-- Matriz recurso x accion. Se marca solo lo que se elige: por ejemplo, con
-             ADMINISTRAR no hace falta marcar VER, el backend lo incluye solo. --%>
-        <c:if test="${(empty editando and puedeCrear) or (not empty editando and puedeEditar)}">
-            <div class="sx-panel sx-separado" id="formulario">
-                <h2 class="sx-panel-titulo">${empty editando ? 'Nuevo rol' : 'Editar rol'}</h2>
-                <form action="${ctx}/roles" method="POST">
-                    <input type="hidden" name="id" value="${editando.id}">
-                    <div class="sx-campo">
-                        <label for="nombre" class="sx-label">Nombre</label>
-                        <input id="nombre" name="nombre" value="${fn:escapeXml(editando.nombre)}" class="sx-input"
-                               placeholder="AUDITOR" required>
-                    </div>
-                    <table class="sx-tabla">
-                        <thead>
-                            <tr><th>Recurso</th><th>Acciones</th></tr>
-                        </thead>
-                        <tbody>
-                            <c:forEach var="recurso" items="${catalogo}">
-                                <tr>
-                                    <td class="sx-negrita"><c:out value="${recurso.descripcion}"/></td>
-                                    <td>
-                                        <c:forEach var="accion" items="${recurso.acciones}">
-                                            <label class="sx-check">
-                                                <input type="checkbox" name="permisos" value="${accion.codigo}"
-                                                       ${not empty editando and editando.permisos.contains(accion.codigo) ? 'checked' : ''}>
-                                                <span title="${fn:escapeXml(accion.descripcion)}">
-                                                    <strong>${accion.accion}</strong>
-                                                    <c:if test="${not empty accion.incluye}">
-                                                        <span class="sx-chico">(incluye<c:forEach var="incluida" items="${accion.incluye}"> ${incluida}</c:forEach>)</span>
-                                                    </c:if>
-                                                </span>
-                                            </label>
-                                        </c:forEach>
-                                    </td>
-                                </tr>
-                            </c:forEach>
-                        </tbody>
-                    </table>
-                    <p class="sx-chico sx-texto-gris">Solo podés otorgar permisos que vos mismo tenés, y no podés modificar tu propio rol.</p>
-                    <button type="submit" class="sx-btn sx-btn-ancho">Guardar</button>
-                    <c:if test="${not empty editando}">
-                        <a href="${ctx}/roles" class="sx-btn sx-btn-claro sx-btn-ancho">Cancelar</a>
-                    </c:if>
-                </form>
-            </div>
-        </c:if>
+        </div>
 
 <%@include file="footer.jspf" %>

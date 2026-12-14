@@ -9,7 +9,7 @@ como un sistema inspirado en Sixt y en la rama `rediseno-rentar` pasó a llamars
 El proyecto está separado en dos aplicaciones, igual que en la biblioteca:
 
 ```
-TP-Sixt-Programacion2-Maven/
+RentAR-Programacion2-Maven/
 ├── backend/             API REST con Spring Boot (devuelve JSON)
 ├── frontend/            Pantallas con Servlets + JSP + JSTL (Tomcat)
 ├── docker-compose.yml   Levanta todo junto

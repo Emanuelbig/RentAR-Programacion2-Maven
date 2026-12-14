@@ -78,8 +78,8 @@
                                     <td class="sx-negrita"><c:out value="${fila.descripcion}"/></td>
                                     <td class="sx-derecha">${fila.reservas}</td>
                                     <td class="sx-derecha">${fila.devoluciones}</td>
-                                    <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${fila.promedio}" minFractionDigits="2" maxFractionDigits="2"/></td>
-                                    <td class="sx-derecha sx-negrita sx-sin-corte">$ <fmt:formatNumber value="${fila.facturado}" minFractionDigits="2" maxFractionDigits="2"/></td>
+                                    <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${fila.promedio}" maxFractionDigits="0"/></td>
+                                    <td class="sx-derecha sx-negrita sx-sin-corte">$ <fmt:formatNumber value="${fila.facturado}" maxFractionDigits="0"/></td>
                                 </tr>
                             </c:forEach>
                         </tbody>
@@ -88,8 +88,8 @@
                                 <td>Total</td>
                                 <td class="sx-derecha">${reporte.reservas}</td>
                                 <td class="sx-derecha">${reporte.reservas}</td>
-                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.promedio}" minFractionDigits="2" maxFractionDigits="2"/></td>
-                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.facturado}" minFractionDigits="2" maxFractionDigits="2"/></td>
+                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.promedio}" maxFractionDigits="0"/></td>
+                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.facturado}" maxFractionDigits="0"/></td>
                             </tr>
                         </tfoot>
                     </table>
@@ -106,8 +106,8 @@
                                 <tr>
                                     <td class="sx-negrita"><c:out value="${fila.descripcion}"/></td>
                                     <td class="sx-derecha">${fila.reservas}</td>
-                                    <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${fila.promedio}" minFractionDigits="2" maxFractionDigits="2"/></td>
-                                    <td class="sx-derecha sx-negrita sx-sin-corte">$ <fmt:formatNumber value="${fila.facturado}" minFractionDigits="2" maxFractionDigits="2"/></td>
+                                    <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${fila.promedio}" maxFractionDigits="0"/></td>
+                                    <td class="sx-derecha sx-negrita sx-sin-corte">$ <fmt:formatNumber value="${fila.facturado}" maxFractionDigits="0"/></td>
                                 </tr>
                             </c:forEach>
                             <c:if test="${empty reporte.porVendedor}">
@@ -118,8 +118,8 @@
                             <tr class="sx-total">
                                 <td>Total</td>
                                 <td class="sx-derecha">${reporte.reservas}</td>
-                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.promedio}" minFractionDigits="2" maxFractionDigits="2"/></td>
-                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.facturado}" minFractionDigits="2" maxFractionDigits="2"/></td>
+                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.promedio}" maxFractionDigits="0"/></td>
+                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.facturado}" maxFractionDigits="0"/></td>
                             </tr>
                         </tfoot>
                     </table>
@@ -136,7 +136,7 @@
                                 <tr>
                                     <td class="sx-negrita sx-sin-corte"><c:out value="${fila.descripcion}"/></td>
                                     <td class="sx-derecha">${fila.reservas}</td>
-                                    <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${fila.facturado}" minFractionDigits="2" maxFractionDigits="2"/></td>
+                                    <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${fila.facturado}" maxFractionDigits="0"/></td>
                                     <td class="sx-columna-barra">
                                         <div class="sx-barra"><div class="sx-barra-relleno" style="width: ${fila.porcentajeBarra}%"></div></div>
                                     </td>
@@ -147,7 +147,7 @@
                             <tr class="sx-total">
                                 <td>Total</td>
                                 <td class="sx-derecha">${reporte.reservas}</td>
-                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.facturado}" minFractionDigits="2" maxFractionDigits="2"/></td>
+                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.facturado}" maxFractionDigits="0"/></td>
                                 <td></td>
                             </tr>
                         </tfoot>
@@ -170,7 +170,7 @@
                                     <td class="sx-derecha">${fila.reservas}</td>
                                     <td class="sx-derecha">${fila.diasAlquilado}</td>
                                     <td class="sx-derecha">${fila.ocupacion} %</td>
-                                    <td class="sx-derecha sx-negrita sx-sin-corte">$ <fmt:formatNumber value="${fila.facturado}" minFractionDigits="2" maxFractionDigits="2"/></td>
+                                    <td class="sx-derecha sx-negrita sx-sin-corte">$ <fmt:formatNumber value="${fila.facturado}" maxFractionDigits="0"/></td>
                                 </tr>
                             </c:forEach>
                             <c:if test="${empty reporte.porVehiculo}">
@@ -183,7 +183,7 @@
                                 <td class="sx-derecha">${reservasVehiculos}</td>
                                 <td class="sx-derecha">${reporte.diasAlquilado}</td>
                                 <td class="sx-derecha">${reporte.ocupacion} %</td>
-                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.facturado}" minFractionDigits="2" maxFractionDigits="2"/></td>
+                                <td class="sx-derecha sx-sin-corte">$ <fmt:formatNumber value="${reporte.facturado}" maxFractionDigits="0"/></td>
                             </tr>
                         </tfoot>
                     </table>

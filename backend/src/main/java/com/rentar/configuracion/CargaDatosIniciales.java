@@ -70,8 +70,8 @@ public class CargaDatosIniciales implements CommandLineRunner {
         }
 
         // Personas: empleados y clientes
-        persona(2, "Sysadmin inicial", "sysadmin@rentar.com.ar", "1100000001", "Av. Corrientes 1000, CABA", "sysadmin123", "SYSADMIN");
-        persona(1, "Administrador inicial", "admin@rentar.com.ar", "1100000000", "Av. Corrientes 1000, CABA", "admin123", "ADMIN");
+        persona(2, "Nicolás Herrera", "sysadmin@rentar.com.ar", "1100000001", "Av. Corrientes 1000, CABA", "sysadmin123", "SYSADMIN");
+        persona(1, "Valeria Torres", "admin@rentar.com.ar", "1100000000", "Av. Corrientes 1000, CABA", "admin123", "ADMIN");
         Persona diego = persona(30111222, "Diego Sosa", "diego@rentar.com.ar", "1133445566", "Av. Rivadavia 2000, CABA", "vendedor123", "VENDEDOR");
         Persona lucia = persona(31444555, "Lucía Fernández", "lucia@rentar.com.ar", "3514556677", "Bv. San Juan 450, Córdoba", "vendedor123", "VENDEDOR");
         Persona ema = persona(38258469, "Ema Morano", "ema@gmail.com", "1133168094", "Av. Acoyte 300, CABA", "cliente123", "CLIENTE");

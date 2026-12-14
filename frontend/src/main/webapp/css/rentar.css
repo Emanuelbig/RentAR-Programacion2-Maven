@@ -350,6 +350,10 @@ a:hover { color: var(--azul-oscuro); }
 /* Checkbox con texto al lado (permisos) */
 .sx-check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
 .sx-check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--azul); }
+/* Roles: las acciones de cada recurso van en una fila, no una abajo de la otra */
+.sx-desplegable > .sx-panel-ancho { max-width: none; }
+.sx-permisos-acciones { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.sx-permisos-acciones .sx-check { margin-bottom: 0; }
 
 /* Inicio: numeros grandes del resumen */
 .sx-stat {
