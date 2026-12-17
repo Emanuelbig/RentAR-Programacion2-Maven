@@ -1,5 +1,7 @@
 package com.rentar.dto;
 
+import com.rentar.modelo.Vehiculo;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -21,6 +23,11 @@ public record DatosVehiculo(
         @NotNull(message = "El año es obligatorio")
         @Min(value = 1950, message = "El año no puede ser anterior a 1950")
         Integer anio,
+
+        @NotNull(message = "Los litros de nafta son obligatorios")
+        @Min(value = 0, message = "Los litros de nafta no pueden ser negativos")
+        @Max(value = Vehiculo.TANQUE_LITROS, message = "En el tanque entran hasta " + Vehiculo.TANQUE_LITROS + " litros")
+        Integer litrosNafta,
 
         @NotNull(message = "El modelo es obligatorio")
         Long modeloId,

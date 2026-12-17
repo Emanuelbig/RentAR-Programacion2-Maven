@@ -75,7 +75,7 @@ class ReservasPorOficinaApiTest {
         datos.put("oficinaDestinoId", devolucion);
         datos.put("fechaDesde", desde.toString());
         datos.put("fechaHasta", hasta.toString());
-        datos.put("detalles", List.of(Map.of("vehiculoId", vehiculoId, "litrosNafta", 10)));
+        datos.put("detalles", List.of(Map.of("vehiculoId", vehiculoId, "litrosExtra", 10)));
         return enviar(token, "POST", "/api/reservas", datos);
     }
 

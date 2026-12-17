@@ -43,8 +43,8 @@ class DetalleReservaPersistenciaTest {
         LocalDate hasta = desde.plusDays(2);
         Reserva creada = servicio.crear(new NuevaReserva(cliente.getId(), vendedor.getId(),
                 origen.getId(), destino.getId(), desde, hasta,
-                List.of(new NuevoDetalleReserva(autos.get(0).getId(), 20),
-                        new NuevoDetalleReserva(autos.get(1).getId(), 35)), null));
+                List.of(new NuevoDetalleReserva(autos.get(0).getId(), 5),
+                        new NuevoDetalleReserva(autos.get(1).getId(), null)), null));
         Long id = creada.getId();
         BigDecimal total = creada.getPrecioTotal();
         em.flush();

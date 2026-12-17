@@ -13,7 +13,7 @@ import java.util.Map;
 // Lo comun de reservar en dos pasos, para el vendedor (/reservas) y el cliente (/reservar):
 //  1. buscar: oficinas y fechas -> el backend devuelve los vehiculos libres en ese rango
 //     que van a estar en la oficina de retiro (y que se pueden devolver en la elegida)
-//  2. reservar: los vehiculos elegidos, con los litros de nafta de cada uno
+//  2. reservar: los vehiculos elegidos, con los litros a cargar en cada uno
 final class BuscadorReserva {
 
     private BuscadorReserva() {
@@ -57,11 +57,11 @@ final class BuscadorReserva {
                 "oficinaOrigenId", "oficinaDestinoId", "fechaDesde", "fechaHasta");
         List<Map<String, Object>> detalles = new ArrayList<>();
         for (String vehiculoId : Formulario.lista(request, "vehiculoId")) {
-            // Cada vehiculo tiene su propio campo de litros: litrosNafta_<id>
-            String litros = request.getParameter("litrosNafta_" + vehiculoId);
+            // Litros a cargar ademas de los que ya tiene el tanque; cada vehiculo tiene su campo: litrosExtra_<id>
+            String litros = request.getParameter("litrosExtra_" + vehiculoId);
             Map<String, Object> detalle = new LinkedHashMap<>();
             detalle.put("vehiculoId", vehiculoId);
-            detalle.put("litrosNafta", litros == null || litros.isBlank() ? null : litros.trim());
+            detalle.put("litrosExtra", litros == null || litros.isBlank() ? null : litros.trim());
             detalles.add(detalle);
         }
         datos.put("detalles", detalles);

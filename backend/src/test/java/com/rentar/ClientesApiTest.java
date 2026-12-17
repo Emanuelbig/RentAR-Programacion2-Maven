@@ -197,7 +197,7 @@ class ClientesApiTest {
         var reserva = Map.of("clienteId", id, "vendedorId", vendedorId, "oficinaOrigenId", oficinaId,
                 "oficinaDestinoId", oficinaId, "fechaDesde", LocalDate.now().plusDays(30).toString(),
                 "fechaHasta", LocalDate.now().plusDays(31).toString(), "detalles",
-                List.of(Map.of("vehiculoId", vehiculos.get(0).get("id").asLong(), "litrosNafta", 20)));
+                List.of(Map.of("vehiculoId", vehiculos.get(0).get("id").asLong(), "litrosExtra", 10)));
         var respuesta = enviar(vendedor, "POST", "/api/reservas", reserva);
         assertThat(respuesta.statusCode()).as(respuesta.body()).isEqualTo(201);
         long reservaId = json.readTree(respuesta.body()).get("id").asLong();
@@ -222,7 +222,7 @@ class ClientesApiTest {
                 + "&oficinaOrigenId=" + oficinaId + "&oficinaDestinoId=" + oficinaId, null);
         assertThat(disponibles.statusCode()).as(disponibles.body()).isEqualTo(200);
         long vehiculoId = json.readTree(disponibles.body()).get(0).get("id").asLong();
-        var detalles = List.of(Map.of("vehiculoId", vehiculoId, "litrosNafta", 10));
+        var detalles = List.of(Map.of("vehiculoId", vehiculoId, "litrosExtra", 10));
 
         var paraOtro = new java.util.HashMap<String, Object>(Map.of("clienteId", id("diego@rentar.com.ar"),
                 "oficinaOrigenId", oficinaId, "oficinaDestinoId", oficinaId,

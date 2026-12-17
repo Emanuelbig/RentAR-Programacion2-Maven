@@ -168,7 +168,7 @@ class ReservaServicioTest {
                 List.of(new NuevoDetalleReserva(1L, 20), new NuevoDetalleReserva(2L, 35)), null));
         assertThat(reserva.getPrecioTotal()).isEqualByComparingTo("84000");
         assertThat(reserva.getDetalles()).hasSize(2).allSatisfy(d -> assertThat(d.getReserva()).isSameAs(reserva));
-        assertThat(reserva.getDetalles()).extracting(DetalleReserva::getLitrosNafta).containsExactly(20, 35);
+        assertThat(reserva.getDetalles()).extracting(DetalleReserva::getLitrosNafta).containsExactly(30, 45);
         assertThat(reserva.getDetalles()).extracting(DetalleReserva::getPrecioAlquiler)
                 .containsExactly(new BigDecimal("30000"), new BigDecimal("54000"));
     }
@@ -207,9 +207,28 @@ class ReservaServicioTest {
 
     @Test
     void rechazaCombustibleNegativo() {
+        when(vehiculoServicio.buscarActivo(1L)).thenReturn(auto);
         assertThatThrownBy(() -> reservaServicio.crear(new NuevaReserva(3L, 2L, 1L, 2L, DESDE, HASTA,
                 List.of(new NuevoDetalleReserva(1L, -1)), null)))
                 .isInstanceOf(DatosInvalidosExcepcion.class);
+    }
+
+    @Test
+    void rechazaCargarMasDeLoQueEntraEnElTanque() {
+        when(vehiculoServicio.buscarActivo(1L)).thenReturn(auto);
+        // El auto tiene 10 litros y el tanque es de 50: entran 40
+        assertThatThrownBy(() -> reservaServicio.crear(new NuevaReserva(3L, 2L, 1L, 2L, DESDE, HASTA,
+                List.of(new NuevoDetalleReserva(1L, 41)), null)))
+                .isInstanceOf(DatosInvalidosExcepcion.class).hasMessageContaining("hasta 40 litros");
+    }
+
+    @Test
+    void rechazaUnAutoSinNafta() {
+        auto.setLitrosNafta(0);
+        when(vehiculoServicio.buscarActivo(1L)).thenReturn(auto);
+        assertThatThrownBy(() -> reservaServicio.crear(new NuevaReserva(3L, 2L, 1L, 2L, DESDE, HASTA,
+                List.of(new NuevoDetalleReserva(1L, null)), null)))
+                .isInstanceOf(DatosInvalidosExcepcion.class).hasMessageContaining("no tiene nafta");
     }
 
     // ----- Cancelar -----
@@ -272,6 +291,7 @@ class ReservaServicioTest {
         Vehiculo vehiculo = new Vehiculo();
         vehiculo.setId(id);
         vehiculo.setPatente(patente);
+        vehiculo.setLitrosNafta(10);
         return vehiculo;
     }
 

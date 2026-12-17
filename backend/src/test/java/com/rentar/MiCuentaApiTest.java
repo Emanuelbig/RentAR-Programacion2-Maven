@@ -52,7 +52,7 @@ class MiCuentaApiTest {
         long vehiculoId = json.readTree(disponibles.body()).get(0).get("id").asLong();
         return new HashMap<>(Map.of("clienteId", clienteId, "oficinaOrigenId", oficinaId,
                 "oficinaDestinoId", oficinaId, "fechaDesde", desde, "fechaHasta", hasta,
-                "detalles", List.of(Map.of("vehiculoId", vehiculoId, "litrosNafta", 10))));
+                "detalles", List.of(Map.of("vehiculoId", vehiculoId, "litrosExtra", 10))));
     }
 
     @Test

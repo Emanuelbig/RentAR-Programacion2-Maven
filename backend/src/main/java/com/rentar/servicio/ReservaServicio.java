@@ -45,73 +45,115 @@ public class ReservaServicio {
         return reservaRepositorio.findByClienteId(clienteId);
     }
 
+    // Se lee como una receta: validar, armar los detalles, chequear al cliente y guardar.
+    // Cada paso es un metodo con nombre; el orden de las validaciones es el de siempre.
     @Transactional
     public Reserva crear(NuevaReserva datos) {
-        LocalDate fechaDesde = datos.fechaDesde();
-        LocalDate fechaHasta = datos.fechaHasta();
+        validarFechas(datos.fechaDesde(), datos.fechaHasta());
+        List<DetalleReserva> detalles = armarDetalles(datos);
+        Persona cliente = clienteHabilitado(datos.clienteId(), datos.fechaHasta());
 
+        Reserva reserva = new Reserva();
+        reserva.setCliente(cliente);
+        reserva.setMedioPago(medioPagoDe(cliente, datos.medioPagoId()));
+        reserva.setVendedor(vendedorDe(datos.vendedorId()));
+        detalles.forEach(reserva::agregarDetalle);
+        reserva.setOficinaOrigen(oficinaServicio.buscarActiva(datos.oficinaOrigenId()));
+        reserva.setOficinaDestino(oficinaServicio.buscarActiva(datos.oficinaDestinoId()));
+        reserva.setFechaDesde(datos.fechaDesde());
+        reserva.setFechaHasta(datos.fechaHasta());
+        reserva.setPrecioTotal(totalDe(detalles));
+        reserva.setDevuelto(false);
+        return reservaRepositorio.save(reserva);
+    }
+
+    private void validarFechas(LocalDate fechaDesde, LocalDate fechaHasta) {
         if (fechaHasta.isBefore(fechaDesde)) {
             throw new DatosInvalidosExcepcion("La fecha de fin no puede ser anterior a la de inicio");
         }
+    }
 
+    // Un detalle por vehiculo pedido, sin repetir vehiculos
+    private List<DetalleReserva> armarDetalles(NuevaReserva datos) {
         if (datos.detalles() == null || datos.detalles().isEmpty()) {
             throw new DatosInvalidosExcepcion("La reserva debe incluir al menos un vehiculo");
         }
         Set<Long> ids = new HashSet<>();
         List<DetalleReserva> detalles = new ArrayList<>();
-        BigDecimal total = BigDecimal.ZERO;
         for (NuevoDetalleReserva pedido : datos.detalles()) {
-            if (pedido == null || pedido.vehiculoId() == null || pedido.litrosNafta() == null
-                    || pedido.litrosNafta() < 0) {
-                throw new DatosInvalidosExcepcion("Cada detalle debe indicar vehiculo y litros no negativos");
+            if (pedido == null || pedido.vehiculoId() == null) {
+                throw new DatosInvalidosExcepcion("Cada detalle debe indicar el vehiculo");
             }
             if (!ids.add(pedido.vehiculoId())) {
                 throw new DatosInvalidosExcepcion("Un vehiculo no puede repetirse en la misma reserva");
             }
-            Vehiculo vehiculo = vehiculoServicio.buscarActivo(pedido.vehiculoId());
-            // Libre en esas fechas y en la oficina de retiro (la misma regla que el buscador)
-            ubicacionDeFlota.exigirDisponible(vehiculo, fechaDesde, fechaHasta,
-                    datos.oficinaOrigenId(), datos.oficinaDestinoId());
-            DetalleReserva detalle = new DetalleReserva();
-            detalle.setVehiculo(vehiculo);
-            detalle.setPatente(vehiculo.getPatente());
-            detalle.setColor(vehiculo.getColor());
-            detalle.setAnio(vehiculo.getAnio());
-            detalle.setLitrosNafta(pedido.litrosNafta());
-            detalle.setPrecioAlquiler(calculadoraPrecio.calcular(vehiculo, fechaDesde, fechaHasta));
-            total = total.add(detalle.getPrecioAlquiler());
-            detalles.add(detalle);
+            detalles.add(detalleDe(pedido, datos));
         }
+        return detalles;
+    }
 
-        Persona cliente = personaServicio.buscarActiva(datos.clienteId());
+    // El vehiculo tiene que estar libre en esas fechas y en la oficina de retiro (la misma regla que el buscador).
+    // El detalle guarda una copia de patente, color y año, y el precio de ese momento.
+    private DetalleReserva detalleDe(NuevoDetalleReserva pedido, NuevaReserva datos) {
+        Vehiculo vehiculo = vehiculoServicio.buscarActivo(pedido.vehiculoId());
+        ubicacionDeFlota.exigirDisponible(vehiculo, datos.fechaDesde(), datos.fechaHasta(),
+                datos.oficinaOrigenId(), datos.oficinaDestinoId());
+        DetalleReserva detalle = new DetalleReserva();
+        detalle.setVehiculo(vehiculo);
+        detalle.setPatente(vehiculo.getPatente());
+        detalle.setColor(vehiculo.getColor());
+        detalle.setAnio(vehiculo.getAnio());
+        detalle.setLitrosNafta(litrosDe(vehiculo, pedido.litrosExtra()));
+        detalle.setPrecioAlquiler(calculadoraPrecio.calcular(vehiculo, datos.fechaDesde(), datos.fechaHasta()));
+        return detalle;
+    }
+
+    // Lo que ya tiene el tanque mas lo que se pide cargar: el auto no puede salir vacio ni pasarse del tanque
+    private int litrosDe(Vehiculo vehiculo, Integer litrosExtra) {
+        int extra = litrosExtra == null ? 0 : litrosExtra;
+        if (extra < 0) {
+            throw new DatosInvalidosExcepcion("Los litros a cargar no pueden ser negativos");
+        }
+        int lugarEnElTanque = Vehiculo.TANQUE_LITROS - vehiculo.getLitrosNafta();
+        if (extra > lugarEnElTanque) {
+            throw new DatosInvalidosExcepcion("Al vehiculo " + vehiculo.getPatente()
+                    + " le entran hasta " + lugarEnElTanque + " litros mas");
+        }
+        int total = vehiculo.getLitrosNafta() + extra;
+        if (total == 0) {
+            throw new DatosInvalidosExcepcion("El vehiculo " + vehiculo.getPatente()
+                    + " no tiene nafta: indica cuantos litros cargar");
+        }
+        return total;
+    }
+
+    // Activo, con permiso para alquilar y con la licencia vigente hasta el ultimo dia del alquiler
+    private Persona clienteHabilitado(Long clienteId, LocalDate fechaHasta) {
+        Persona cliente = personaServicio.buscarActiva(clienteId);
         exigirCapacidad(cliente, Accion.ALQUILAR, "cliente");
-        // Licencia vencida antes de devolver el auto: no se puede alquilar
         if (cliente.getLicenciaVencimiento() != null && cliente.getLicenciaVencimiento().isBefore(fechaHasta)) {
             throw new ConflictoExcepcion("La licencia de conducir del cliente vence antes de terminar el alquiler");
         }
-        MedioPago medioPago = null;
-        if (datos.medioPagoId() != null) {
-            medioPago = medioPagoServicio.buscarActivoDe(cliente.getId(), datos.medioPagoId());
-        }
-        // Sin vendedor es una reserva online, hecha por el mismo cliente
-        Persona vendedor = null;
-        if (datos.vendedorId() != null) {
-            vendedor = personaServicio.buscarActiva(datos.vendedorId());
-            exigirCapacidad(vendedor, Accion.VENDER, "vendedor");
-        }
+        return cliente;
+    }
 
-        Reserva reserva = new Reserva();
-        reserva.setCliente(cliente);
-        reserva.setMedioPago(medioPago);
-        reserva.setVendedor(vendedor);
-        detalles.forEach(reserva::agregarDetalle);
-        reserva.setOficinaOrigen(oficinaServicio.buscarActiva(datos.oficinaOrigenId()));
-        reserva.setOficinaDestino(oficinaServicio.buscarActiva(datos.oficinaDestinoId()));
-        reserva.setFechaDesde(fechaDesde);
-        reserva.setFechaHasta(fechaHasta);
-        reserva.setPrecioTotal(total);
-        reserva.setDevuelto(false);
-        return reservaRepositorio.save(reserva);
+    // Opcional: la tarjeta tiene que ser del mismo cliente y estar activa
+    private MedioPago medioPagoDe(Persona cliente, Long medioPagoId) {
+        return medioPagoId == null ? null : medioPagoServicio.buscarActivoDe(cliente.getId(), medioPagoId);
+    }
+
+    // Sin vendedor es una reserva online, hecha por el mismo cliente
+    private Persona vendedorDe(Long vendedorId) {
+        if (vendedorId == null) {
+            return null;
+        }
+        Persona vendedor = personaServicio.buscarActiva(vendedorId);
+        exigirCapacidad(vendedor, Accion.VENDER, "vendedor");
+        return vendedor;
+    }
+
+    private static BigDecimal totalDe(List<DetalleReserva> detalles) {
+        return detalles.stream().map(DetalleReserva::getPrecioAlquiler).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     // La devolucion es conjunta: todos los vehiculos quedan en la oficina de destino

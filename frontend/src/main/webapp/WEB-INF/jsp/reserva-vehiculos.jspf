@@ -71,6 +71,7 @@
                                     <span class="sx-chip-dato"><c:out value="${vehiculo.patente}"/></span>
                                     <span class="sx-chip-dato"><c:out value="${vehiculo.color}"/></span>
                                     <span class="sx-chip-dato">${vehiculo.anio}</span>
+                                    <span class="sx-chip-dato">⛽ Tanque: ${vehiculo.litrosNafta} L</span>
                                 </div>
                             </div>
 
@@ -78,8 +79,8 @@
                                 <span class="sx-texto-gris">Desde</span>
                                 <div class="sx-precio">$ <fmt:formatNumber value="${vehiculo.modelo.tipo.precio}" maxFractionDigits="0"/></div>
                                 <span class="sx-texto-gris">por día</span>
-                                <label class="sx-nafta" for="nafta-${vehiculo.id}">Nafta (L)
-                                    <input id="nafta-${vehiculo.id}" name="litrosNafta_${vehiculo.id}" type="number" min="0" step="1" value="0" class="sx-input">
+                                <label class="sx-nafta" for="nafta-${vehiculo.id}">Cargar más (L)
+                                    <input id="nafta-${vehiculo.id}" name="litrosExtra_${vehiculo.id}" type="number" min="0" max="${50 - vehiculo.litrosNafta}" step="1" value="0" class="sx-input">
                                 </label>
                                 <%-- El checkbox se ve como boton: al tildarlo la card se marca en azul (CSS :has) --%>
                                 <label class="sx-elegir">

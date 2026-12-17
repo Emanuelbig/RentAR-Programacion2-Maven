@@ -97,6 +97,7 @@ public class VehiculoServicio {
         vehiculo.setPatente(datos.patente().toUpperCase());
         vehiculo.setColor(datos.color().trim());
         vehiculo.setAnio(datos.anio());
+        vehiculo.setLitrosNafta(datos.litrosNafta());
         vehiculo.setModelo(modeloRepositorio.findById(datos.modeloId())
                 .orElseThrow(() -> new RecursoNoEncontradoExcepcion("el modelo", datos.modeloId())));
         vehiculo.setOficina(oficinaServicio.buscarActiva(datos.oficinaId()));

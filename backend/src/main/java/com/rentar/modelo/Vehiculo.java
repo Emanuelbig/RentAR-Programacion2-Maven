@@ -15,6 +15,7 @@ import java.time.Instant;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.ColumnDefault;
 
 @Entity
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -23,6 +24,9 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class Vehiculo {
+
+    // Capacidad del tanque: la misma para toda la flota
+    public static final int TANQUE_LITROS = 50;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,6 +37,12 @@ public class Vehiculo {
 
     private String color;
     private int anio;
+
+    // Nafta que tiene hoy en el tanque. El default es para los autos que ya estaban en la base
+    @Column(nullable = false)
+    @ColumnDefault("30")
+    private int litrosNafta;
+
     private Instant fechaCreacion;
     private Instant fechaBaja;
 

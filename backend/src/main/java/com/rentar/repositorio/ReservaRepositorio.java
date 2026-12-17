@@ -47,6 +47,9 @@ public interface ReservaRepositorio extends JpaRepository<Reserva, Long> {
             """)
     List<Reserva> noCanceladasQueSeSuperponenCon(@Param("desde") LocalDate desde, @Param("hasta") LocalDate hasta);
 
+    // Para el inicio: reservas activas, o sea ni devueltas ni canceladas
+    long countByDevueltoFalseAndFechaCancelacionIsNull();
+
     // Para los reportes: cuantas reservas que empezaban en el periodo se cancelaron
     long countByFechaCancelacionIsNotNullAndFechaDesdeBetween(LocalDate desde, LocalDate hasta);
 

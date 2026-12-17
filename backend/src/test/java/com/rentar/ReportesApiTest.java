@@ -77,7 +77,7 @@ class ReportesApiTest {
         datos.put("oficinaDestinoId", devolucion);
         datos.put("fechaDesde", desde);
         datos.put("fechaHasta", hasta);
-        datos.put("detalles", List.of(Map.of("vehiculoId", vehiculoId, "litrosNafta", 10)));
+        datos.put("detalles", List.of(Map.of("vehiculoId", vehiculoId, "litrosExtra", 10)));
         var respuesta = enviar(token, "POST", "/api/reservas", datos);
         assertThat(respuesta.statusCode()).as(respuesta.body()).isEqualTo(201);
         return json.readTree(respuesta.body()).get("id").asLong();

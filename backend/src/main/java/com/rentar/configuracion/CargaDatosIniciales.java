@@ -111,15 +111,15 @@ public class CargaDatosIniciales implements CommandLineRunner {
         Modelo leaf = modelo("Leaf", "Nissan", auto);
 
         // Flota: cada auto en la oficina donde termino su ultima reserva devuelta
-        Vehiculo poloAzul = vehiculo("APG023", "azul", 2023, polo, buenosAires);
-        Vehiculo tiguanAzul = vehiculo("AE123CD", "azul", 2022, tiguan, buenosAires);
-        Vehiculo clioRojo = vehiculo("AF456GH", "rojo", 2023, clio, cordoba);
-        Vehiculo dusterBlanca = vehiculo("AG789JK", "blanco", 2024, duster, rosario);
-        Vehiculo sentraGris = vehiculo("AD321LM", "plateado", 2021, sentra, cordoba);
-        Vehiculo corollaBlanco = vehiculo("AH654NP", "blanco", 2024, corolla, cordoba);
-        vehiculo("AI111QR", "gris", 2024, vento, buenosAires);
-        vehiculo("AJ222ST", "gris", 2023, corsa, buenosAires);
-        vehiculo("AK333UV", "blanco", 2024, leaf, buenosAires);
+        Vehiculo poloAzul = vehiculo("APG023", "azul", 2023, 35, polo, buenosAires);
+        Vehiculo tiguanAzul = vehiculo("AE123CD", "azul", 2022, 40, tiguan, buenosAires);
+        Vehiculo clioRojo = vehiculo("AF456GH", "rojo", 2023, 30, clio, cordoba);
+        Vehiculo dusterBlanca = vehiculo("AG789JK", "blanco", 2024, 38, duster, rosario);
+        Vehiculo sentraGris = vehiculo("AD321LM", "plateado", 2021, 25, sentra, cordoba);
+        Vehiculo corollaBlanco = vehiculo("AH654NP", "blanco", 2024, 40, corolla, cordoba);
+        vehiculo("AI111QR", "gris", 2024, 35, vento, buenosAires);
+        vehiculo("AJ222ST", "gris", 2023, 28, corsa, buenosAires);
+        vehiculo("AK333UV", "blanco", 2024, 30, leaf, buenosAires);
 
         // Reservas ya devueltas (historial para los reportes)
         reserva(sofia, diego, buenosAires, buenosAires, -150, -148, Estado.DEVUELTA, poloAzul, tiguanAzul);
@@ -191,11 +191,12 @@ public class CargaDatosIniciales implements CommandLineRunner {
         return modeloRepositorio.save(m);
     }
 
-    private Vehiculo vehiculo(String patente, String color, int anio, Modelo modelo, Oficina oficina) {
+    private Vehiculo vehiculo(String patente, String color, int anio, int litrosNafta, Modelo modelo, Oficina oficina) {
         Vehiculo v = new Vehiculo();
         v.setPatente(patente);
         v.setColor(color);
         v.setAnio(anio);
+        v.setLitrosNafta(litrosNafta);
         v.setModelo(modelo);
         v.setOficina(oficina);
         return vehiculoRepositorio.save(v);
@@ -230,7 +231,7 @@ public class CargaDatosIniciales implements CommandLineRunner {
             detalle.setPatente(vehiculo.getPatente());
             detalle.setColor(vehiculo.getColor());
             detalle.setAnio(vehiculo.getAnio());
-            detalle.setLitrosNafta(30);
+            detalle.setLitrosNafta(vehiculo.getLitrosNafta());
             detalle.setPrecioAlquiler(calculadoraPrecio.calcular(vehiculo, desde, hasta));
             total = total.add(detalle.getPrecioAlquiler());
             reserva.agregarDetalle(detalle);

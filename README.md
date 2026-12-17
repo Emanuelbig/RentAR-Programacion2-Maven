@@ -224,7 +224,8 @@ Pantallas que cambiaron de estructura (además del estilo):
   - No se puede dar de baja un vehículo o un cliente con reservas sin devolver.
 - **Modelos y tipos** sí se borran de verdad, pero solo si nadie los usa.
 - **Reservas con varios vehículos**: `Reserva` tiene uno o más `DetalleReserva`.
-  Cada detalle guarda una copia de patente, color y año, los litros de nafta y el
+  Cada detalle guarda una copia de patente, color y año, los litros de nafta (los del
+  tanque del auto más los que se pidan cargar, hasta 50) y el
   precio del alquiler. El total es la suma de los detalles. Cambiar un precio
   después no afecta a las reservas ya hechas.
 - **Precio**: precio por día del tipo × cantidad de días, contando los dos
@@ -302,8 +303,8 @@ Cuerpo de `POST /api/reservas`:
   "fechaDesde": "2027-01-10",
   "fechaHasta": "2027-01-12",
   "detalles": [
-    {"vehiculoId": 1, "litrosNafta": 20},
-    {"vehiculoId": 2, "litrosNafta": 35}
+    {"vehiculoId": 1, "litrosExtra": 10},
+    {"vehiculoId": 2, "litrosExtra": 0}
   ]
 }
 ```

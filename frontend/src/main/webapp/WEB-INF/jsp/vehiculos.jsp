@@ -26,6 +26,10 @@
                         <input id="anio" name="anio" value="${editando.anio}" type="number" min="1950" class="sx-input" required>
                     </div>
                     <div class="sx-campo">
+                        <label for="litrosNafta" class="sx-label">Nafta en el tanque (litros)</label>
+                        <input id="litrosNafta" name="litrosNafta" value="${editando.litrosNafta}" type="number" min="0" max="50" class="sx-input" required>
+                    </div>
+                    <div class="sx-campo">
                         <label for="modeloId" class="sx-label">Modelo</label>
                         <span class="sx-chico">¿No está? Cargalo en <a href="${ctx}/modelos">Catálogo</a>.</span>
                         <select id="modeloId" name="modeloId" class="sx-select">
@@ -75,6 +79,7 @@
                                 <span class="sx-chip-dato sx-negrita"><c:out value="${vehiculo.patente}"/></span>
                                 <span class="sx-chip-dato"><c:out value="${vehiculo.color}"/></span>
                                 <span class="sx-chip-dato">${vehiculo.anio}</span>
+                                <span class="sx-chip-dato">⛽ ${vehiculo.litrosNafta} L</span>
                             </div>
                             <p class="sx-texto-gris">Está en <c:out value="${vehiculo.oficina.zona}"/></p>
                             <div class="sx-categoria-pie">
@@ -99,7 +104,7 @@
             <div class="sx-tabla-caja">
                 <table class="sx-tabla">
                     <thead>
-                        <tr><th>#</th><th>Patente</th><th>Modelo</th><th>Tipo</th><th>Color</th><th>Año</th><th>Oficina</th><th></th></tr>
+                        <tr><th>#</th><th>Patente</th><th>Modelo</th><th>Tipo</th><th>Color</th><th>Año</th><th>Nafta</th><th>Oficina</th><th></th></tr>
                     </thead>
                     <tbody>
                         <c:forEach var="vehiculo" items="${vehiculos}">
@@ -110,6 +115,7 @@
                                 <td><span class="sx-etiqueta"><c:out value="${vehiculo.modelo.tipo.nombre}"/></span></td>
                                 <td><c:out value="${vehiculo.color}"/></td>
                                 <td>${vehiculo.anio}</td>
+                                <td class="sx-sin-corte">${vehiculo.litrosNafta} L</td>
                                 <td class="sx-texto-gris"><c:out value="${vehiculo.oficina.zona}"/></td>
                                 <td>
                                     <div class="sx-acciones">
@@ -125,7 +131,7 @@
                             </tr>
                         </c:forEach>
                         <c:if test="${empty vehiculos}">
-                            <tr><td colspan="8" class="sx-vacio">No hay vehículos cargados</td></tr>
+                            <tr><td colspan="9" class="sx-vacio">No hay vehículos cargados</td></tr>
                         </c:if>
                     </tbody>
                 </table>

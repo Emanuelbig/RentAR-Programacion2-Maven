@@ -40,7 +40,7 @@ public class VehiculosServlet extends PantallaServlet {
             respuesta = ClienteBackend.delete(request, "/api/vehiculos/" + request.getParameter("id"));
         } else {
             Map<String, Object> datos = Formulario.campos(request,
-                    "patente", "color", "anio", "modeloId", "oficinaId");
+                    "patente", "color", "anio", "litrosNafta", "modeloId", "oficinaId");
             respuesta = esEdicion(request)
                     ? ClienteBackend.put(request, "/api/vehiculos/" + request.getParameter("id"), datos)
                     : ClienteBackend.post(request, "/api/vehiculos", datos);

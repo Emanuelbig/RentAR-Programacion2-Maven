@@ -56,7 +56,7 @@
             <h2 class="sx-h2">Reservar lleva tres pasos</h2>
             <div class="sx-pasos">
                 <div class="sx-paso"><span class="sx-paso-numero">1</span><h3 class="sx-h3">Buscá</h3><p>Elegí la oficina de retiro, la de devolución y las fechas.</p></div>
-                <div class="sx-paso"><span class="sx-paso-numero">2</span><h3 class="sx-h3">Elegí</h3><p>Uno o más autos libres y con cuántos litros de nafta salen.</p></div>
+                <div class="sx-paso"><span class="sx-paso-numero">2</span><h3 class="sx-h3">Elegí</h3><p>Uno o más autos libres y, si querés, más nafta en el tanque.</p></div>
                 <div class="sx-paso"><span class="sx-paso-numero">3</span><h3 class="sx-h3">Manejá</h3><p>Seguí y cancelá tu reserva desde "Mis reservas".</p></div>
             </div>
         </div>

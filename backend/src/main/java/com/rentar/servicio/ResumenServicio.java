@@ -24,6 +24,6 @@ public class ResumenServicio {
                 "oficinas", oficinaRepositorio.countByFechaBajaIsNull(),
                 "vehiculos", vehiculoRepositorio.countByFechaBajaIsNull(),
                 "personas", personaRepositorio.countByFechaBajaIsNull(),
-                "reservas", reservaRepositorio.count());
+                "reservas", reservaRepositorio.countByDevueltoFalseAndFechaCancelacionIsNull());
     }
 }
